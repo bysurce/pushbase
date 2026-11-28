@@ -85,6 +85,8 @@ RESOURCES = f'''
   </div>
 </div>'''
 
+THM_TOGGLE = '<button class="thm" data-thm aria-label="Switch theme" title="Switch theme"><svg class="i t-l"><use href="#i-sun"/></svg><svg class="i t-d"><use href="#i-moon"/></svg><svg class="i t-s"><use href="#i-monitor"/></svg></button>'
+THM_SEG = '<div class="thseg" role="group" aria-label="Theme"><button data-set="light" aria-label="Light theme"><svg class="i"><use href="#i-sun"/></svg></button><button data-set="dark" aria-label="Dark theme"><svg class="i"><use href="#i-moon"/></svg></button><button data-set="system" aria-label="System theme"><svg class="i"><use href="#i-monitor"/></svg></button></div>'
 LOGO = open(os.path.join(SRC, 'logo-inline.svg')).read().strip()
 
 def nav(active):
@@ -103,21 +105,33 @@ def nav(active):
       {a('/blog','Blog','blog')}
       {a('/playground','Playground','playground')}
     </div>
-    <div class="right"><a class="btn sm muted" href="/sign-up">Sign up</a><button class="burger" id="burger" aria-label="Open menu">{ic('menu')}</button></div>
+    <div class="right">{THM_TOGGLE}<a class="btn sm muted" href="/sign-up">Sign up</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></div>
   </nav>
   {PRODUCTS}
   {RESOURCES}
 </div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" aria-hidden="true">
-  <div class="sheet-h"><a class="brand" href="/">{LOGO}</a><button class="burger" id="sheet-x" aria-label="Close menu">{ic('x')}</button></div>
   <div class="sheet-b">
-    <details><summary>Products {ic('chev-d')}</summary><div class="sheet-l"><a href="/product/database">Database</a><a href="/product/branching">Data Branching</a><a href="/docs/server-side-auth">Authentication</a><a href="/docs">Storage</a><a href="/docs">Edge Functions</a><a href="/docs">Realtime</a></div></details>
-    <details><summary>Resources {ic('chev-d')}</summary><div class="sheet-l"><a href="/changelog">Changelog</a><a href="/status">API Status</a><a href="/customers">Customer Stories</a><a href="/careers">Careers</a><a href="/enterprise">Trust center</a></div></details>
-    <a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/blog">Blog</a><a href="/playground">Playground</a>
-    <div class="sheet-cta"><a class="btn muted" href="/sign-in">Sign in</a><a class="btn primary" href="/sign-up">Start your project</a></div>
+    <details open><summary>Products {ic('chev-d')}</summary><div class="sheet-l">
+      <a href="/product/database">{ic('db')}<span><b>Database</b><small>Postgres with backups and branching</small></span></a>
+      <a href="/docs/server-side-auth">{ic('lock')}<span><b>Authentication</b><small>Users, providers and RLS</small></span></a>
+      <a href="/docs">{ic('folder')}<span><b>Storage</b><small>Store and serve files</small></span></a>
+      <a href="/docs">{ic('zap')}<span><b>Edge Functions</b><small>Run code close to users</small></span></a>
+      <a href="/docs">{ic('radio')}<span><b>Realtime</b><small>Broadcast and presence</small></span></a>
+    </div></details>
+    <details class="rs"><summary>Resources {ic('chev-r')}</summary><div class="sheet-l">
+      <a href="/changelog">{ic('list')}<span><b>Changelog</b><small>New features and fixes</small></span></a>
+      <a href="/status">{ic('activity')}<span><b>API Status</b><small>Live and historical uptime</small></span></a>
+      <a href="/customers">{ic('users')}<span><b>Customer Stories</b><small>Teams building on Pushbase</small></span></a>
+      <a href="/careers">{ic('rocket')}<span><b>Careers</b><small>Join the team</small></span></a>
+      <a href="/enterprise">{ic('shield')}<span><b>Trust center</b><small>Security and compliance</small></span></a>
+    </div></details>
+    <a class="row" href="/pricing">Pricing</a><a class="row" href="/docs">Docs</a><a class="row" href="/blog">Blog</a><a class="row" href="/playground">Playground</a>
+    <div class="row thr"><span>Theme</span>{THM_SEG}</div>
   </div>
-</div>'''
+  <div class="sheet-cta"><a class="btn primary" href="/sign-up">Start your project</a><a class="btn muted" href="/sign-in">Sign in</a></div>
+</div></div>'''
 
 FOOTER = '''
 <footer class="mark">
@@ -129,7 +143,14 @@ FOOTER = '''
       <div><h5>Company</h5><a href="/careers">About</a><a href="/careers">Careers</a><a href="/blog">Events</a><a href="/contact-sales">Partners</a><a href="/enterprise">Privacy</a><a href="/enterprise">Terms</a><a href="/enterprise">Security</a></div>
     </div>
     <div class="legal"><span>&copy; 2026 Surce Inc.</span><a href="/enterprise">Terms of Service</a><a href="/enterprise">Privacy Policy</a><a href="/contact-sales">Report Abuse</a></div>
-    <a class="status" href="/status"><i></i>All systems normal</a>
+    <div class="mfoot">
+      <details><summary>Products<svg class="i"><use href="#i-plus"/></svg></summary><div><a href="/product/database">Database</a><a href="/docs/server-side-auth">Authentication</a><a href="/docs">Storage</a><a href="/docs">Edge Functions</a><a href="/docs">Realtime</a><a href="/docs">Vector</a><a href="/changelog">Cron</a><a href="/changelog">Queues</a></div></details>
+      <details><summary>Developers<svg class="i"><use href="#i-plus"/></svg></summary><div><a href="/docs">Documentation</a><a href="/docs/api">API reference</a><a href="/docs/getting-started">Guides</a><a href="/playground">Examples</a><a href="/docs">Integrations</a><a href="/changelog">Changelog</a><a href="/enterprise">Security</a></div></details>
+      <details><summary>Resources<svg class="i"><use href="#i-plus"/></svg></summary><div><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a><a href="/customers">Customers</a><a href="/blog">Blog</a><a href="/contact-sales">Support</a><a href="/status">System status</a><a href="/blog">Brand assets</a></div></details>
+      <details><summary>Company<svg class="i"><use href="#i-plus"/></svg></summary><div><a href="/careers">About</a><a href="/careers">Careers</a><a href="/blog">Events</a><a href="/contact-sales">Partners</a><a href="/enterprise">Privacy</a><a href="/enterprise">Terms</a><a href="/enterprise">Security</a></div></details>
+      <div class="mf-b"><span>&copy; 2026 Surce Inc.</span><a class="status" href="/status"><i></i>All systems normal</a></div>
+    </div>
+    <div class="fstat"><a class="status" href="/status"><i></i>All systems normal</a>''' + THM_SEG + '''</div>
   </div>
 </footer>'''
 
@@ -156,12 +177,12 @@ DOCS_TOP = f'''
 <header class="d-top" id="dtop">
   <div class="d-brand"><a href="/" aria-label="Pushbase home">{LOGO}</a><a class="d-tag" href="/docs">DOCS</a></div>
   <button class="d-search" id="dsearch" aria-label="Search docs">{ic('search')}<span>Search docs…</span><kbd>⌘K</kbd></button>
-  <div class="d-act"><button class="d-burger" id="dburger" aria-label="Docs menu">{ic('menu')}</button><a class="btn sm d-dash" href="/sign-in">Dashboard</a><a class="btn sm primary" href="/sign-up">Start project</a></div>
+  <div class="d-act"><button class="d-msearch" data-ksearch aria-label="Search docs">{ic('search')}</button><button class="d-burger" id="dburger" aria-label="Docs menu"><i></i><i></i></button>{THM_TOGGLE}<a class="btn sm d-dash" href="/sign-in">Dashboard</a><a class="btn sm primary" href="/sign-up">Start project</a></div>
 </header>
 <nav class="d-tabs" aria-label="Docs sections"><a href="/docs" data-t="guides">Guides</a><a href="/docs/api" data-t="ref">Reference</a><a href="/playground" data-t="ex">Examples</a><a role="link" tabindex="0" data-soon data-t="int">Integrations</a><a href="/changelog" data-t="cl">Changelog</a></nav>'''
 
 AUTH_TOPS = {
-    'signup': '<span>New to Pushbase?</span><a href="/sign-up">Create an account</a>',
+    'signup': '<span>New to Pushbase?</span><a href="/sign-up"><span class="dsk">Create an account</span><span class="mob">Sign up</span></a>',
     'signin': '<span>Already have an account?</span><a href="/sign-in">Sign in</a>',
     'remember': '<span>Remember your password?</span><a href="/sign-in">Sign in</a>',
     'none': '',
@@ -181,7 +202,7 @@ AUTH_BRAND = '''
 </aside>'''
 AUTH_FOOT = '<div class="au-f"><span>&copy; 2026 Surce Inc.</span><span><a href="/enterprise">Privacy</a><a href="/enterprise">Terms</a><a href="/status">Status</a></span></div>'
 
-ANNOUNCE = '<div class="announce col"><a href="/product/branching">Introducing Pushbase Branching 2.0 and Queues. <b>Read the announcement <span class="arr">&rarr;</span></b></a></div>'
+ANNOUNCE = '<div class="announce col"><a href="/product/branching"><span class="dsk">Introducing Pushbase Branching 2.0 and Queues. </span><span class="mob">Branching 2.0 is live </span><b><span class="dsk">Read the announcement </span><span class="mob">Read more </span><span class="arr">&rarr;</span></b></a></div>'
 
 def mincss(c):
     c = re.sub(r'/\*.*?\*/', '', c, flags=re.S)
@@ -205,6 +226,20 @@ def page(meta, body, v):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pushbase">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://pushbase.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="771">
+<meta property="og:image:alt" content="Pushbase — The data infrastructure for the new era of software.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="https://pushbase.io/og.jpg">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -214,10 +249,12 @@ def page(meta, body, v):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<script>try{{var t=localStorage.getItem("pb-theme");if(t!="light"&&t!="dark")t="system";var d=document.documentElement;d.dataset.pref=t;if(t!="system")d.dataset.theme=t}}catch(e){{document.documentElement.dataset.pref="system"}}</script>
 <link rel="stylesheet" href="/site.css?v={v['css']}">
 <script src="/chrome.js?v={v['chrome']}"></script>
 </head>
-<body class="{meta.get('body', '')}">'''
+<body class="{meta.get('body', '')}{'' if 'announce' in meta else ' mna'}">'''
     if chrome == 'docs':
         tab = meta.get('tab', 'guides')
         mid = f'<script>PB.sprite()</script>\n<div class="docs"><script>PB.docs("{tab}")</script>\n{body}\n</div></div>'
@@ -262,8 +299,8 @@ def chrome_js():
         'sprite(){document.write(this.S)},' +
         'top(a,ann){var n=this.N;if(a)n=n.replace(\'href="/\'+a+\'"\',\'href="/\'+a+\'" aria-current="page"\');document.write((ann?this.A:"")+n)},' +
         'foot(){document.write(this.F)},' +
-        'AT:' + json.dumps(AUTH_TOPS) + ',AH:' + J(squash(LOGO)) + ',AB:' + J(squash('</div></main>' + AUTH_FOOT + '</div>' + AUTH_BRAND)) + ',' +
-        'auth(t){document.write(\'<div class="au-l"><div class="au-h"><a href="/" aria-label="Pushbase home">\'+this.AH+\'</a><div class="au-top">\'+this.AT[t]+\'</div></div><main class="au-m"><div class="au-c">\')},authb(){document.write(this.AB)},' +
+        'TT:' + json.dumps(THM_TOGGLE) + ',AT:' + json.dumps(AUTH_TOPS) + ',AH:' + J(squash(LOGO)) + ',AB:' + J(squash('</div></main>' + AUTH_FOOT + '</div>' + AUTH_BRAND)) + ',' +
+        'auth(t){document.write(\'<div class="au-l"><div class="au-mdeco" aria-hidden="true"><i class="v" style="left:64px"></i><i class="v" style="left:192px"></i><i class="v" style="left:320px"></i><i class="h" style="top:128px"></i><i class="h" style="top:256px"></i><span class="tag">[ 200 OK ]</span><i class="px" style="left:172px;top:236px"></i><i class="px" style="left:200px;top:236px"></i><i class="px" style="left:172px;top:264px"></i><i class="px" style="left:200px;top:264px"></i></div><div class="au-h"><a href="/" aria-label="Pushbase home">\'+this.AH+\'</a><div class="au-r"><div class="au-top">\'+this.AT[t]+\'</div>\'+this.TT+\'</div></div><main class="au-m"><div class="au-c">\')},authb(){document.write(this.AB)},' +
         'DT:' + J(squash(DOCS_TOP)) + ',DG:' + J(GUIDES_NAV) + ',DR:' + J(REF_NAV) + ',' +
         'docs(t){var p=location.pathname.replace(/\\.html$/,"").replace(/\\/index$/,"")||"/";' +
         'var d=this.DT.replace(\'data-t="\'+t+\'"\',\'data-t="\'+t+\'" class="on"\');' +

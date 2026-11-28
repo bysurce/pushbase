@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playground | Pushbase</title>
 <meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pushbase">
+<meta property="og:title" content="Playground | Pushbase">
+<meta property="og:description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<meta property="og:image" content="https://pushbase.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="771">
+<meta property="og:image:alt" content="Pushbase — The data infrastructure for the new era of software.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Playground | Pushbase">
+<meta name="twitter:description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<meta name="twitter:image" content="https://pushbase.io/og.jpg">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -14,13 +28,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3f520fbb">
-<script src="/chrome.js?v=da5ec4b4"></script>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("pb-theme");if(t!="light"&&t!="dark")t="system";var d=document.documentElement;d.dataset.pref=t;if(t!="system")d.dataset.theme=t}catch(e){document.documentElement.dataset.pref="system"}</script>
+<link rel="stylesheet" href="/site.css?v=212421a4">
+<script src="/chrome.js?v=d0ff5b2b"></script>
 </head>
-<body class="">
+<body class=" mna">
 <script>PB.sprite()</script>
 <div class="page">
 <script>PB.top("playground",1)</script>
+<div class="mv">
+<section class="m-pg io">
+  <div class="hd"><div class="kk rv"><b>//</b>Playground<b>//</b></div><h1 class="rv" style="--d:.05s">Try Pushbase in your browser</h1><p class="rv" style="--d:.1s">Real Postgres with instant APIs. No sign-up.</p><span
+class="badge y rv" style="--d:.14s" id="msbx">SANDBOX · 23:41:08 LEFT</span></div>
+  <div class="tabs rv" data-mseg><button type="button" class="on">SQL</button><button type="button">REST API</button><button type="button">Auth</button><button
+type="button">Realtime</button></div>
+  <div class="ed rv">
+    <div class="eh"><span class="fn">query.sql</span><i></i><button class="btn primary sm" id="mrun"><svg class="i"><use href="#i-play"/></svg>Run</button></div>
+    <pre class="code"><span><span class="ln">1</span><span class="cm">-- Open todos per owner</span></span><span><span class="ln">2</span><span class="kw">select</span> username, <span
+class="fx">count</span>(*)</span><span><span class="ln">3</span><span class="kw">from</span> todos <span class="kw">join</span> profiles</span><span><span
+class="ln">4</span>  <span class="kw">on</span> profiles.id = todos.owner</span><span><span class="ln">5</span><span class="kw">where</span> done = <span
+class="kw">false</span></span><span><span class="ln">6</span><span class="kw">group by</span> username;</span></pre>
+    <div class="rh"><b>Results</b><i></i><span class="badge" id="mres">4 ROWS · 11 MS</span></div>
+    <div class="rr" id="mrows"><div><span>tim</span><i></i><span class="kw">5</span></div><div><span>nancy</span><i></i><span class="kw">3</span></div><div><span>emma</span><i></i><span
+class="kw">2</span></div><div><span>lena</span><i></i><span class="kw">1</span></div></div>
+  </div>
+  <div class="m-btns rv"><a class="btn primary" href="/sign-up">Save as project</a><a class="btn muted" href="/playground" data-desk>Open on desktop for the full editor</a></div>
+</section>
+</div>
+<div class="dv">
 <section class="band bb mark io"><div class="col colb">
   <div class="pg-head"><div class="l"><div class="kicker rv"><b>//</b>Playground<b>//</b></div><h1 class="h40 rv" style="--d:.1s">Try Pushbase in your browser</h1><p
 class="t16 muted rv" style="--d:.15s">A real Postgres database with instant APIs. No sign-up. Resets after 24 hours.</p></div>
@@ -83,8 +119,9 @@ class="sx">'https://sbx-7f3a.pushbase.io/rest/v1/todos?done=eq.false'</span> \
   <div class="keep io"><div><h3 class="rv">Like what you built?</h3><p class="muted rv">Save this sandbox as a free project. Your schema, data and keys come with it.</p></div><div
 class="ctas rv"><a class="btn muted lg" href="/docs">Read the docs</a><a class="btn primary lg" href="/sign-up">Start your project</a></div></div>
 </div></section>
+</div>
 <script>PB.foot()</script>
 </div>
-<script src="/site.js?v=f95214a8"></script>
+<script src="/site.js?v=6024c0ef"></script>
 </body>
 </html>
