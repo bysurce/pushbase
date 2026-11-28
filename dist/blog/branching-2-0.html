@@ -4,18 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Branching 2.0: a database for every pull request | Pushbase Blog</title>
-<meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
-<meta property="og:type" content="website">
+<meta name="description" content="Branching 2.0 gives every pull request its own masked copy of your production database, created in seconds and deleted on merge.">
+<link rel="canonical" href="https://pushbase.io/blog/branching-2-0">
+<meta property="og:url" content="https://pushbase.io/blog/branching-2-0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="article:published_time" content="2026-11-24">
+<meta property="article:author" content="Nancy Chen">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pushbase.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pushbase.io/blog"},{"@type":"ListItem","position":3,"name":"Branching 2.0: a database for every pull request","item":"https://pushbase.io/blog/branching-2-0"}]},{"@type":"BlogPosting","headline":"Branching 2.0: a database for every pull request","description":"Branching 2.0 gives every pull request its own masked copy of your production database, created in seconds and deleted on merge.","datePublished":"2026-11-24","dateModified":"2026-11-24","author":{"@type":"Person","name":"Nancy Chen"},"publisher":{"@id":"https://pushbase.io/#org"},"image":"https://pushbase.io/og.jpg","mainEntityOfPage":"https://pushbase.io/blog/branching-2-0"},{"@type":"Organization","@id":"https://pushbase.io/#org","name":"Pushbase","url":"https://pushbase.io/","logo":"https://pushbase.io/favicon-192.png"}]}</script>
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Pushbase">
 <meta property="og:title" content="Branching 2.0: a database for every pull request | Pushbase Blog">
-<meta property="og:description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<meta property="og:description" content="Branching 2.0 gives every pull request its own masked copy of your production database, created in seconds and deleted on merge.">
 <meta property="og:image" content="https://pushbase.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="771">
 <meta property="og:image:alt" content="Pushbase — The data infrastructure for the new era of software.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Branching 2.0: a database for every pull request | Pushbase Blog">
-<meta name="twitter:description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<meta name="twitter:description" content="Branching 2.0 gives every pull request its own masked copy of your production database, created in seconds and deleted on merge.">
 <meta name="twitter:image" content="https://pushbase.io/og.jpg">
 <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
@@ -23,6 +29,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem("pb-theme");if(t!="light"&&t!="dark")t="system";var d=document.documentElement;d.dataset.pref=t;if(t!="system")d.dataset.theme=t}catch(e){document.documentElement.dataset.pref="system"}</script>
-<link rel="stylesheet" href="/site.css?v=212421a4">
+<link rel="stylesheet" href="/site.css?v=db126019">
 <script src="/chrome.js?v=d0ff5b2b"></script>
 </head>
 <body class=" mna">

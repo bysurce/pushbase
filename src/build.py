@@ -216,7 +216,14 @@ def ver(path):
 
 def page(meta, body, v):
     title = meta.get('title', 'Pushbase')
-    desc = meta.get('desc', 'Pushbase connects your app to a full Postgres database, auth, storage and edge functions.')
+    rel = meta.get('_rel', '')
+    desc = meta.get('desc') or DESCS.get(rel, 'Pushbase connects your app to a full Postgres database, auth, storage and edge functions.')
+    canon = url_for(rel) if rel else SITE + '/'
+    is_post = rel in POSTS
+    seo = (f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">\n' +
+           ('<meta name="robots" content="noindex, follow">\n' if rel in NOINDEX else '<meta name="robots" content="index, follow, max-image-preview:large">\n') +
+           (f'<meta property="article:published_time" content="{POSTS[rel][0]}">\n<meta property="article:author" content="{POSTS[rel][1]}">\n' if is_post else '') +
+           jsonld(rel, title, desc))
     chrome = meta.get('chrome', 'site')
     ann = '1' if meta.get('announce', '1') == '1' else '0'
     head = f'''<!doctype html>
@@ -226,7 +233,7 @@ def page(meta, body, v):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta property="og:type" content="website">
+{seo}<meta property="og:type" content="{'article' if is_post else 'website'}">
 <meta property="og:site_name" content="Pushbase">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -244,6 +251,7 @@ def page(meta, body, v):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -307,6 +315,90 @@ def chrome_js():
         'var s=(t=="ref"?this.DR:this.DG).replace(\'href="\'+p+\'"\',\'href="\'+p+\'" aria-current="page"\');' +
         'document.write(d+\'<div class="d-body"><aside class="d-nav" id="dnav">\'+s+\'</aside>\')}};\n')
 
+
+SITE = 'https://pushbase.io'
+DESCS = {
+ 'index.html': 'Pushbase is the Postgres development platform: a full Postgres database, auth, storage, edge functions and realtime, fully managed and production-ready.',
+ 'pricing.html': 'Start free and scale as you grow. Compare Pushbase Free, Pro, Team and Enterprise plans, usage-based add-ons and pay-as-you-go pricing.',
+ 'product/database.html': 'Every Pushbase project is a full Postgres database with a table editor, Row Level Security, daily backups, point-in-time recovery and branching.',
+ 'product/branching.html': 'Pushbase Data Branching gives every pull request a masked copy of production. Copies take seconds at any size, with sensitive data masked by default.',
+ 'customers.html': 'See how teams from weekend projects to enterprises build and scale on Pushbase, with customer stories, results and the products they use.',
+ 'enterprise.html': 'Pushbase for Enterprise: SOC 2 Type II, HIPAA, SSO and SAML, data residency, dedicated support and SLAs for mission-critical Postgres.',
+ 'careers.html': 'Join Pushbase. We are a fully remote team across 30 countries building the backend for the next million apps. See open roles.',
+ 'changelog.html': 'New features, improvements and fixes shipped to Pushbase, from Branching 2.0 and Queues to Edge Functions and the dashboard.',
+ 'contact-sales.html': 'Talk to the Pushbase sales team about custom pricing, migrations from Firebase, Heroku or self-hosted Postgres, and enterprise security.',
+ 'status.html': 'Live and historical uptime for every Pushbase service: API Gateway, Database, Auth, Storage, Realtime, Edge Functions and the dashboard.',
+ 'playground.html': 'Try Pushbase in your browser. Run SQL against real Postgres, call the instant REST API and test auth and realtime. No sign-up needed.',
+ 'blog/index.html': 'Product updates, engineering deep dives and customer stories from the Pushbase team.',
+ 'blog/branching-2-0.html': 'Branching 2.0 gives every pull request its own masked copy of your production database, created in seconds and deleted on merge.',
+ 'blog/edge-functions-cold-starts.html': 'How the Pushbase team cut Edge Functions cold starts by 60% with snapshotted runtimes, smarter scheduling and a leaner boot path.',
+ 'blog/queues.html': 'Pushbase Queues are durable message queues built right into Postgres, with visibility timeouts, dead-letter queues and exactly-once delivery.',
+ 'blog/kestrel-40-apps.html': 'How Kestrel ships 40 apps a year on one platform with Pushbase, using branching, Row Level Security and Edge Functions.',
+ 'docs/index.html': 'Pushbase documentation: quickstarts, guides and API references for the database, auth, storage, realtime, edge functions and AI.',
+ 'docs/getting-started.html': 'Learn how to create a Pushbase project, add sample data and query it from a Next.js app using the App Router.',
+ 'docs/row-level-security.html': 'Secure your data with Postgres Row Level Security in Pushbase: enable RLS, write policies in SQL and test them from any client.',
+ 'docs/server-side-auth.html': 'Set up server-side auth with Pushbase: cookie-based sessions for SSR frameworks, middleware and protected server components.',
+ 'docs/api.html': 'Pushbase JavaScript API reference for fetching data: select rows, filter, order and paginate results with the client library.',
+ 'sign-in.html': 'Sign in to your Pushbase account with GitHub, Google, SSO or email to manage your Postgres projects.',
+ 'sign-up.html': 'Create a free Pushbase account and start a Postgres project in seconds. No credit card required.',
+}
+NOINDEX = {'404.html','check-email.html','connect-github.html','email-confirmed.html','forgot-password.html','password-updated.html','reset-link-sent.html','reset-password.html','sso.html','two-factor.html','onboarding/done.html','onboarding/invite.html','onboarding/organization.html','onboarding/project.html'}
+POSTS = {
+ 'blog/branching-2-0.html': ('2026-11-24', 'Nancy Chen'),
+ 'blog/edge-functions-cold-starts.html': ('2026-11-19', 'Tim Parker'),
+ 'blog/queues.html': ('2026-11-12', 'Lena Park'),
+ 'blog/kestrel-40-apps.html': ('2026-10-08', 'Sam Reyes'),
+}
+SECTIONS = {'blog': 'Blog', 'docs': 'Docs', 'product': 'Product'}
+
+def url_for(rel):
+    p = '/' + rel[:-5]
+    if p.endswith('/index'): p = p[:-6]
+    return SITE + (p if p != '' else '/')
+
+def jsonld(rel, title, desc):
+    import json
+    url = url_for(rel)
+    org = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Pushbase', 'url': SITE + '/', 'logo': SITE + '/favicon-192.png'}
+    g = []
+    if rel == 'index.html':
+        g += [org, {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Pushbase', 'publisher': {'@id': SITE + '/#org'}},
+              {'@type': 'SoftwareApplication', 'name': 'Pushbase', 'applicationCategory': 'DeveloperApplication', 'operatingSystem': 'Web', 'url': SITE + '/',
+               'description': desc, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}]
+    parts = rel[:-5].split('/')
+    if len(parts) > 1 or rel in ('blog/index.html', 'docs/index.html'):
+        crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}]
+        sec = parts[0]
+        if sec in ('blog', 'docs'):
+            crumbs.append({'@type': 'ListItem', 'position': 2, 'name': SECTIONS[sec], 'item': SITE + '/' + sec})
+        if parts[-1] != 'index':
+            crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': title.split(' | ')[0], 'item': url})
+        if len(crumbs) > 1:
+            g.append({'@type': 'BreadcrumbList', 'itemListElement': crumbs})
+    if rel in POSTS:
+        d, a = POSTS[rel]
+        g.append({'@type': 'BlogPosting', 'headline': title.split(' | ')[0], 'description': desc, 'datePublished': d, 'dateModified': d,
+                  'author': {'@type': 'Person', 'name': a}, 'publisher': {'@id': SITE + '/#org'}, 'image': SITE + '/og.jpg',
+                  'mainEntityOfPage': url})
+        if not any(x.get('@type') == 'Organization' for x in g): g.append(org)
+    if rel.startswith('docs/') and rel != 'docs/index.html':
+        g.append({'@type': 'TechArticle', 'headline': title.split(' | ')[0], 'description': desc, 'url': url, 'publisher': {'@type': 'Organization', 'name': 'Pushbase', 'url': SITE + '/'}})
+    if not g: return ''
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, separators=(',', ':')) + '</script>\n'
+
+def write_seo_files():
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = []
+    for p in sorted(glob.glob(os.path.join(SRC, 'pages', '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(p, os.path.join(SRC, 'pages')).replace(os.sep, '/')
+        if rel in NOINDEX: continue
+        pri = '1.0' if rel == 'index.html' else '0.9' if rel in ('pricing.html', 'product/database.html', 'product/branching.html') else '0.7' if rel.startswith(('docs/', 'blog/')) else '0.6' if rel in ('sign-in.html', 'sign-up.html') else '0.8'
+        lm = POSTS[rel][0] if rel in POSTS else today
+        urls.append(f'  <url><loc>{url_for(rel)}</loc><lastmod>{lm}</lastmod><priority>{pri}</priority></url>')
+    open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+
 SPRITE = open(os.path.join(SRC, 'sprite.svg')).read().strip()
 
 def main():
@@ -335,10 +427,12 @@ def main():
         meta = dict(re.findall(r'<!--(\w+): (.*?)-->', raw))
         body = re.sub(r'<!--\w+: .*?-->\n', '', raw).strip()
         rel = os.path.relpath(p, os.path.join(SRC, 'pages'))
+        meta['_rel'] = rel.replace(os.sep, '/')
         out = os.path.join(DIST, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w').write(wrap_html(page(meta, body, v)))
         n += 1
+    write_seo_files()
     print(f'built {n} pages; css v{v["css"]} js v{v["js"]}')
 
 if __name__ == '__main__':
