@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Row Level Security | Pushbase Docs</title>
+<meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3f520fbb">
+<script src="/chrome.js?v=da5ec4b4"></script>
+</head>
+<body class="">
+<script>PB.sprite()</script>
+<div class="docs"><script>PB.docs("guides")</script>
+<article class="d-art">
+  <div class="crumb">Database <svg class="i"><use href="#i-chev-r"/></svg> Security <svg class="i"><use href="#i-chev-r"/></svg> <b>Row Level Security</b></div>
+  <h1>Row Level Security</h1>
+  <p class="lead2">Secure your data with Postgres policies. RLS decides which rows each user can read and write, right in the database.</p>
+  <section class="dstep io" id="enable"><span class="n rv">1</span><div class="rv" style="--d:.06s"><h2>Enable RLS on a table</h2><p>RLS is on by default for tables created in the dashboard. For tables created in SQL, enable it yourself.</p><div
+class="cb"><div class="cb-h">sql<button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="sql" data-type>alter table todos enable row level security;</pre></div></div></section>
+  <section class="dstep io" id="policy"><span class="n rv">2</span><div class="rv" style="--d:.06s"><h2>Write a policy</h2><p>Policies are SQL rules attached to a table. These let users read and insert only their own todos.</p></div></section>
+  <section class="dstep io" id="restrict"><span class="n rv">3</span><div class="rv" style="--d:.06s"><h2>Restrict who can read and write</h2><p>Use <code
+class="mono">with check</code> to validate new rows before they are written.</p><div class="cb"><div class="cb-h">policies.sql<button aria-label="Copy"><svg
+class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="sql" data-type>create policy &quot;Users read own todos&quot;
+on todos for select
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+create policy &quot;Users insert own todos&quot;
+on todos for insert
+to authenticated
+with check ( (select auth.uid()) = user_id );</pre></div></div></section>
+  <section class="dstep io" id="testing"><span class="n rv">4</span><div class="rv" style="--d:.06s"><h2>Test your policies</h2><p>Try each policy as a real role in the <a
+class="lnk" href="/playground">SQL playground</a> before you ship.</p><div class="cb"><div class="cb-h">sql<button aria-label="Copy"><svg class="i"><use
+href="#i-copy"/></svg></button></div><pre data-hl="sql" data-type>set role authenticated;
+select * from todos; -- only your rows</pre></div></div></section>
+  <div class="note io"><svg class="i"><use href="#i-info"/></svg><span>Service role keys bypass RLS. Never expose them in the browser.</span></div>
+  <nav class="pn"><a href="/docs/api"><small>Previous</small><b>Tables and data</b></a><a href="/docs/server-side-auth"><small>Next</small><b>Functions</b></a></nav>
+</article>
+<aside class="toc"><div><b>On this page</b><a data-to="enable" role="link" tabindex="0">Enable RLS</a><a data-to="policy" role="link" tabindex="0">Write a policy</a><a
+data-to="restrict" role="link" tabindex="0">Restrict access</a><a data-to="testing" role="link" tabindex="0">Testing policies</a><div class="fb">Was this helpful?<div><button
+class="btn sm muted" data-fb>Yes</button><button class="btn sm muted" data-fb>No</button></div></div></div></aside>
+</div></div>
+<script src="/site.js?v=f95214a8"></script>
+</body>
+</html>

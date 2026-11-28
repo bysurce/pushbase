@@ -1,0 +1,19 @@
+<!--title: Branching 2.0: a database for every pull request | Pushbase Blog-->
+<!--nav: blog-->
+<div class="prog"></div>
+<section class="bp io"><article>
+  <div class="meta rv"><span class="ptag">Launch Week 15</span>Nov 24, 2026 · 6 min read</div>
+  <h1 class="rv" style="--d:.05s">Branching 2.0: a database for every pull request</h1>
+  <div class="byl rv" style="--d:.1s"><span class="bav">NC</span><span><b>Nancy Chen</b><small>Engineering</small></span></div>
+  <div class="cover rv" style="--d:.15s"><span class="ctag">[ BRANCHING 2.0 ]</span><pre class="ascii" aria-hidden="true"></pre><pre class="ascii b" aria-hidden="true"></pre></div>
+  <p>Every pull request deserves a real database. With Branching 2.0, preview branches copy your schema and seed data in seconds — no more sharing a staging database and stepping on each other’s migrations.</p>
+  <h2>What’s new</h2>
+  <ul><li>Preview branches copy schema and seed data in seconds</li><li>Automatic cleanup when a PR is merged or closed</li><li>Branch-level secrets for Edge Functions</li></ul>
+  <p>Branches are copy-on-write, so creating one doesn’t duplicate your data on disk. A 40 GB production database branches in under four seconds.</p>
+  <div class="cb"><div class="cb-h">terminal<button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="sh" data-type>pushbase branches create feat/billing --seed</pre></div>
+  <div class="statc io"><div><span class="num" data-count="4" data-dec="0" data-suf="s">4s</span><small>seconds to branch 40 GB</small></div><div><span class="num k" data-count="0" data-dec="0" data-suf=" GB">0 GB</span><small>extra storage at creation</small></div></div>
+  <p>Branching 2.0 is available today on Pro, Team and Enterprise plans. <a class="lnk" href="/product/branching">See how branching works</a>.</p>
+
+  <div class="share"><button class="btn sm muted" data-share="x">Share on X</button><button class="btn sm muted" data-share="copy"><svg class="i"><use href="#i-copy"/></svg>Copy link</button><a class="btn sm muted" href="/blog"><svg class="i"><use href="#i-arrow-l"/></svg>All posts</a></div>
+</article></section>
+<section class="band bb mark io"><div class="col rel"><a href="/blog/queues"><span class="l">[ RELATED ]</span><b>Queues: durable message queues in Postgres</b><span class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a><a href="/blog/edge-functions-cold-starts"><span class="l">[ RELATED ]</span><b>How we cut cold starts on Edge Functions by 60%</b><span class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a><a href="/blog/kestrel-40-apps"><span class="l">[ RELATED ]</span><b>How Kestrel ships 40 apps a year on one platform</b><span class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a></div></section>

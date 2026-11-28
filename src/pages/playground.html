@@ -1,0 +1,42 @@
+<!--title: Playground | Pushbase-->
+<!--nav: playground-->
+<section class="band bb mark io"><div class="col colb">
+  <div class="pg-head"><div class="l"><div class="kicker rv"><b>//</b>Playground<b>//</b></div><h1 class="h40 rv" style="--d:.1s">Try Pushbase in your browser</h1><p class="t16 muted rv" style="--d:.15s">A real Postgres database with instant APIs. No sign-up. Resets after 24 hours.</p></div>
+    <div class="r rv" style="--d:.2s"><span class="badge y" id="sbx">SANDBOX · EXPIRES IN 23:41:08</span><div class="ctas"><button class="btn muted" id="share"><svg class="i"><use href="#i-share"/></svg> Share</button><a class="btn primary" href="/sign-up"><svg class="i"><use href="#i-save"/></svg> Save as project</a></div></div></div>
+  <div class="pg-tabs"><button class="pill-f on" data-pt="SQL"><svg class="i"><use href="#i-term"/></svg>SQL</button><button class="pill-f" data-pt="REST API"><svg class="i"><use href="#i-globe"/></svg>REST API</button><button class="pill-f" data-pt="Auth"><svg class="i"><use href="#i-lock"/></svg>Auth</button><button class="pill-f" data-pt="Realtime"><svg class="i"><use href="#i-radio"/></svg>Realtime</button><button class="pill-f" data-pt="Storage"><svg class="i"><use href="#i-folder"/></svg>Storage</button><button class="pill-f" data-pt="Vector search"><svg class="i"><use href="#i-sparkles"/></svg>Vector search</button><span class="sp"></span><select class="inp" id="dataset"><option>Dataset: Todo app</option><option>Dataset: SaaS billing</option><option>Dataset: Chat app</option></select></div>
+  <div class="pg-wrap"><div class="ide rv">
+    <div class="schema"><div class="sh">[ SCHEMA · PUBLIC ]<button aria-label="Refresh schema"><svg class="i"><use href="#i-refresh"/></svg></button></div>
+      <button class="tblrow on" data-t="todos"><svg class="i chev"><use href="#i-chev-r"/></svg><svg class="i"><use href="#i-table"/></svg><b>todos</b><small>12 rows</small></button><div class="cols"><div><svg class="i"><use href="#i-key"/></svg><span>id</span><span>int8</span></div><div><i style='width:12px;flex:none'></i><span>task</span><span>text</span></div><div><i style='width:12px;flex:none'></i><span>done</span><span>bool</span></div><div><i style='width:12px;flex:none'></i><span>priority</span><span>text</span></div><div><i style='width:12px;flex:none'></i><span>owner</span><span>uuid</span></div><div><i style='width:12px;flex:none'></i><span>created_at</span><span>timestamptz</span></div></div>
+      <button class="tblrow" data-t="profiles"><svg class="i chev"><use href="#i-chev-r"/></svg><svg class="i"><use href="#i-table"/></svg><b>profiles</b><small>4 rows</small></button><div class="cols"><div><svg class="i"><use href="#i-key"/></svg><span>id</span><span>uuid</span></div><div><i style='width:12px;flex:none'></i><span>username</span><span>text</span></div><div><i style='width:12px;flex:none'></i><span>avatar_url</span><span>text</span></div></div>
+      <button class="tblrow" data-t="projects"><svg class="i chev"><use href="#i-chev-r"/></svg><svg class="i"><use href="#i-table"/></svg><b>projects</b><small>3 rows</small></button><div class="cols"><div><svg class="i"><use href="#i-key"/></svg><span>id</span><span>int8</span></div><div><i style='width:12px;flex:none'></i><span>name</span><span>text</span></div><div><i style='width:12px;flex:none'></i><span>owner</span><span>uuid</span></div></div>
+      <button class="tblrow" data-t="comments"><svg class="i chev"><use href="#i-chev-r"/></svg><svg class="i"><use href="#i-table"/></svg><b>comments</b><small>28 rows</small></button><div class="cols"><div><svg class="i"><use href="#i-key"/></svg><span>id</span><span>int8</span></div><div><i style='width:12px;flex:none'></i><span>todo_id</span><span>int8</span></div><div><i style='width:12px;flex:none'></i><span>body</span><span>text</span></div></div>
+      <div class="tries"><span class="tag12">[ TRY ]</span>
+        <button data-q="byprio"><svg class="i"><use href="#i-sparkles"/></svg>Count todos by priority</button>
+        <button data-q="rls"><svg class="i"><use href="#i-sparkles"/></svg>Enable RLS on todos</button>
+        <button data-q="fts"><svg class="i"><use href="#i-sparkles"/></svg>Add a full-text index</button>
+        <button data-q="rt"><svg class="i"><use href="#i-sparkles"/></svg>Realtime: listen to inserts</button></div>
+    </div>
+    <div class="ed">
+      <div class="ed-bar"><span class="ft"><svg class="i"><use href="#i-file"/></svg>query.sql</span><button class="nt" id="newtab">+ New tab</button><span class="sp"></span><button class="btn sm2" id="explain"><svg class="i"><use href="#i-info"/></svg>Explain</button><button class="btn sm2" id="fmt"><svg class="i"><use href="#i-wand"/></svg>Format</button><button class="btn primary sm2" id="run"><svg class="i"><use href="#i-play"/></svg>Run</button></div>
+      <div class="sql"><div class="ln" id="lns"></div><div class="ta"><pre id="hl" aria-hidden="true"></pre><textarea id="q" spellcheck="false" aria-label="SQL query"></textarea></div></div>
+      <div class="res-tabs" id="rtabs"><button class="on" data-v="table">Results</button><button data-v="explain">Explain</button><button data-v="chart">Chart</button><button data-v="json">As JSON</button><span class="sp"></span><span class="badge" id="rstat">SUCCESS</span><span class="meta" id="rmeta">4 rows · 11 ms</span></div>
+      <div class="res" id="res"></div>
+      <div class="statusbar"><span class="on"><i></i>Connected · Postgres 17.4</span><span>us-east-1</span><span class="sp"></span><span>Read/write · 24 h sandbox</span></div>
+    </div>
+  </div></div>
+  <div class="slabel"><b>[ 01 / 02 ]</b>USE IT FROM YOUR APP</div>
+  <div class="snips io">
+    <div class="rv"><div class="sh2">JAVASCRIPT<button data-copy aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre><span class="kw">const</span> { data } = <span class="kw">await</span> pushbase
+  .<span class="fn">from</span>(<span class="sx">'todos'</span>)
+  .<span class="fn">select</span>(<span class="sx">'task, priority'</span>)
+  .<span class="fn">eq</span>(<span class="sx">'done'</span>, <span class="kw">false</span>)</pre></div>
+    <div class="rv" style="--d:.08s"><div class="sh2">PYTHON<button data-copy aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre>data = pushbase.<span class="fn">table</span>(<span class="sx">"todos"</span>)
+  .<span class="fn">select</span>(<span class="sx">"task, priority"</span>)
+  .<span class="fn">eq</span>(<span class="sx">"done"</span>, <span class="kw">False</span>)
+  .<span class="fn">execute</span>()</pre></div>
+    <div class="rv" style="--d:.16s"><div class="sh2">CURL<button data-copy aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre>curl <span class="sx">'https://sbx-7f3a.pushbase.io/rest/v1/todos?done=eq.false'</span> \
+  -H <span class="sx">"apikey: $PUSHBASE_KEY"</span></pre></div>
+  </div>
+  <div class="slabel"><b>[ 02 / 02 ]</b>KEEP YOUR WORK</div>
+  <div class="keep io"><div><h3 class="rv">Like what you built?</h3><p class="muted rv">Save this sandbox as a free project. Your schema, data and keys come with it.</p></div><div class="ctas rv"><a class="btn muted lg" href="/docs">Read the docs</a><a class="btn primary lg" href="/sign-up">Start your project</a></div></div>
+</div></section>

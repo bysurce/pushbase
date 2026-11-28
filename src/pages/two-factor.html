@@ -1,0 +1,13 @@
+<!--title: Two-factor authentication | Pushbase-->
+<!--chrome: auth-->
+<!--top: none-->
+<span class="au-ic"><svg class="i"><use href="#i-shield"/></svg></span>
+<div class="au-t"><h1>Two-factor authentication</h1><p>Enter the 6-digit code from your authenticator app.</p></div>
+<form class="au-stack" data-auth="otp" novalidate style="gap:20px">
+<div class="otp" id="otp"><input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1" aria-label="Digit 2" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="Digit 3" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="Digit 4" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="Digit 5" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="Digit 6" autocomplete="off"></div>
+<small class="hint bad" id="oerr" hidden>That code didn’t work. Try again.</small>
+<button class="btn lg primary" type="submit">Verify</button>
+<label class="chkl"><input type="checkbox" checked>Trust this device for 30 days</label>
+</form>
+<div class="au-line">Lost your device? <button class="lk" type="button" data-toast="Recovery codes aren’t available in this demo">Use a recovery code</button></div>
+<a class="btn ghost" href="/sign-in">Back to sign in</a>

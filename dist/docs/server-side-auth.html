@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server-side auth | Pushbase Docs</title>
+<meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3f520fbb">
+<script src="/chrome.js?v=da5ec4b4"></script>
+</head>
+<body class="">
+<script>PB.sprite()</script>
+<div class="docs"><script>PB.docs("guides")</script>
+<article class="d-art">
+  <div class="crumb">Auth <svg class="i"><use href="#i-chev-r"/></svg> Guides <svg class="i"><use href="#i-chev-r"/></svg> <b>Server-side auth</b></div>
+  <h1>Server-side auth</h1>
+  <p class="lead2">Keep users signed in across server and client with cookie-based sessions in SSR frameworks.</p>
+  <section class="dstep io" id="install"><span class="n rv">1</span><div class="rv" style="--d:.06s"><h2>Install the SSR package</h2><p>Install pushbase-js together with the @pushbase/ssr helper package.</p><div
+class="cb"><div class="cb-h">terminal<button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="sh" data-type>npm install @pushbase/pushbase-js @pushbase/ssr</pre></div></div></section>
+  <section class="dstep io" id="client"><span class="n rv">2</span><div class="rv" style="--d:.06s"><h2>Create a server client</h2><p>Create a client per request that reads and writes the auth cookies.</p><div
+class="cb"><div class="cb-h">utils/pushbase/server.ts<button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="js"
+data-type>import { createServerClient } from &#x27;@pushbase/ssr&#x27;
+import { cookies } from &#x27;next/headers&#x27;
+
+export async function createClient() {
+  const store = await cookies()
+  return createServerClient(URL, KEY, {
+    cookies: { getAll: () =&gt; store.getAll() }
+  })
+}</pre></div></div></section>
+  <section class="dstep io" id="middleware"><span class="n rv">3</span><div class="rv" style="--d:.06s"><h2>Refresh sessions in middleware</h2><p>Middleware refreshes expired tokens before your pages render.</p><div
+class="cb"><div class="cb-h">middleware.ts<button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="js" data-type>export async function middleware(request) {
+  const qb = createClient(request)
+  await qb.auth.getUser()
+}</pre></div></div></section>
+  <section class="dstep io" id="next"><span class="n rv">4</span><div class="rv" style="--d:.06s"><h2>Next steps</h2><p>Protect your tables with <a class="lnk"
+href="/docs/row-level-security">Row Level Security</a> so each signed-in user only sees their own rows.</p></div></section>
+  <div class="note io"><svg class="i"><use href="#i-info"/></svg><span>Always call getUser() on the server. It revalidates the token with Pushbase Auth.</span></div>
+  <nav class="pn"><a href="/docs/getting-started"><small>Previous</small><b>Users</b></a><a href="/sign-in"><small>Next</small><b>Social login</b></a></nav>
+</article>
+<aside class="toc"><div><b>On this page</b><a data-to="install" role="link" tabindex="0">Install</a><a data-to="client" role="link" tabindex="0">Server client</a><a
+data-to="middleware" role="link" tabindex="0">Middleware</a><a data-to="next" role="link" tabindex="0">Next steps</a><div class="fb">Was this helpful?<div><button
+class="btn sm muted" data-fb>Yes</button><button class="btn sm muted" data-fb>No</button></div></div></div></aside>
+</div></div>
+<script src="/site.js?v=f95214a8"></script>
+</body>
+</html>

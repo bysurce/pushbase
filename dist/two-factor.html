@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-factor authentication | Pushbase</title>
+<meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3f520fbb">
+<script src="/chrome.js?v=da5ec4b4"></script>
+</head>
+<body class="">
+<script>PB.sprite()</script>
+<div class="au"><script>PB.auth("none")</script>
+<span class="au-ic"><svg class="i"><use href="#i-shield"/></svg></span>
+<div class="au-t"><h1>Two-factor authentication</h1><p>Enter the 6-digit code from your authenticator app.</p></div>
+<form class="au-stack" data-auth="otp" novalidate style="gap:20px">
+<div class="otp" id="otp"><input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1"
+aria-label="Digit 2" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="Digit 3" autocomplete="off"><input inputmode="numeric" maxlength="1"
+aria-label="Digit 4" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="Digit 5" autocomplete="off"><input inputmode="numeric" maxlength="1"
+aria-label="Digit 6" autocomplete="off"></div>
+<small class="hint bad" id="oerr" hidden>That code didn’t work. Try again.</small>
+<button class="btn lg primary" type="submit">Verify</button>
+<label class="chkl"><input type="checkbox" checked>Trust this device for 30 days</label>
+</form>
+<div class="au-line">Lost your device? <button class="lk" type="button" data-toast="Recovery codes aren’t available in this demo">Use a recovery code</button></div>
+<a class="btn ghost" href="/sign-in">Back to sign in</a>
+<script>PB.authb()</script></div>
+<script src="/site.js?v=f95214a8"></script>
+</body>
+</html>

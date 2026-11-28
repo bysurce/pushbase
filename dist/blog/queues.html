@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queues: durable message queues in Postgres | Pushbase Blog</title>
+<meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3f520fbb">
+<script src="/chrome.js?v=da5ec4b4"></script>
+</head>
+<body class="">
+<script>PB.sprite()</script>
+<div class="page">
+<script>PB.top("blog",1)</script>
+<div class="prog"></div>
+<section class="bp io"><article>
+  <div class="meta rv"><span class="ptag">Product</span>Nov 12, 2026 · 5 min read</div>
+  <h1 class="rv" style="--d:.05s">Queues: durable message queues in Postgres</h1>
+  <div class="byl rv" style="--d:.1s"><span class="bav">LP</span><span><b>Lena Park</b><small>Product Manager, Database</small></span></div>
+  <div class="cover rv" style="--d:.15s"><span class="ctag">[ QUEUES ]</span><pre class="ascii" aria-hidden="true"></pre><pre class="ascii b" aria-hidden="true"></pre></div>
+  <p>Background jobs shouldn’t need another piece of infrastructure. Pushbase Queues are durable message queues built right into Postgres, so jobs commit in the same transaction as the data that created them.</p>
+  <h2>Send and read messages</h2>
+  <div class="cb"><div class="cb-h">queues.sql<button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="sql" data-type>select pgmq.send(&#x27;emails&#x27;, &#x27;{&quot;to&quot;: &quot;tim@persim.co&quot;}&#x27;);
+select * from pgmq.read(&#x27;emails&#x27;, 30, 1); -- 30s visibility timeout</pre></div>
+  <ul><li>Visibility timeouts and dead-letter queues</li><li>Exactly-once delivery inside a transaction</li><li>A dashboard inspector for every message</li></ul>
+  <p>Queues are generally available on every plan, including Free.</p>
+
+  <div class="share"><button class="btn sm muted" data-share="x">Share on X</button><button class="btn sm muted" data-share="copy"><svg class="i"><use href="#i-copy"/></svg>Copy link</button><a
+class="btn sm muted" href="/blog"><svg class="i"><use href="#i-arrow-l"/></svg>All posts</a></div>
+</article></section>
+<section class="band bb mark io"><div class="col rel"><a href="/blog/branching-2-0"><span class="l">[ RELATED ]</span><b>Branching 2.0: a database for every pull request</b><span
+class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a><a href="/blog/edge-functions-cold-starts"><span class="l">[ RELATED ]</span><b>How we cut cold starts on Edge Functions by 60%</b><span
+class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a><a href="/changelog"><span class="l">[ RELATED ]</span><b>Introducing the Pushbase MCP server</b><span
+class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a></div></section>
+<script>PB.foot()</script>
+</div>
+<script src="/site.js?v=f95214a8"></script>
+</body>
+</html>

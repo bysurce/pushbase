@@ -1,0 +1,14 @@
+<!--title: Sign in | Pushbase-->
+<!--chrome: auth-->
+<!--top: signup-->
+<div class="au-t"><h1>Welcome back</h1><p>Sign in to your Pushbase account.</p></div>
+<div class="au-alert" id="err" hidden><svg class="i"><use href="#i-alert"/></svg><span><b>Incorrect email or password</b><small>Check your details or reset your password.</small></span></div>
+<div class="au-stack"><a class="btn lg muted" href="/connect-github"><svg class="i"><use href="#i-github"/></svg>Continue with GitHub</a><a class="btn lg muted" href="/connect-github?p=google"><svg class="i"><use href="#i-google"/></svg>Continue with Google</a></div>
+<div class="au-or">or</div>
+<form class="au-stack" data-auth="signin" novalidate style="gap:20px">
+<label class="fld"><span>Email</span><input class="inp" id="email" type="email" placeholder="you@company.com" autocomplete="email" required data-keep="email"></label>
+<div class="au-stack" style="gap:6px"><label class="fld"><span>Password</span><span class="pw"><input class="inp" id="pass" type="password" placeholder="••••••••" autocomplete="current-password" required><button type="button" data-eye aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></span></label><small class="hint bad" id="perr" hidden></small></div>
+<div class="au-fp"><a class="lk" href="/forgot-password">Forgot password?</a></div>
+<button class="btn lg primary" type="submit">Sign in</button>
+</form>
+<a class="btn ghost" href="/sso"><svg class="i"><use href="#i-key"/></svg>Sign in with SSO</a>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Pushbase</title>
+<meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3f520fbb">
+<script src="/chrome.js?v=da5ec4b4"></script>
+</head>
+<body class="">
+<script>PB.sprite()</script>
+<div class="page">
+<script>PB.top("pricing",1)</script>
+<section class="phero io in-hero">
+  <pre class="ascii a1" aria-hidden="true"></pre><pre class="ascii a2" aria-hidden="true"></pre>
+  <h1 class="rv">Flexible <span class="accent hl">pricing</span></h1>
+  <p class="sub rv" style="--d:.1s;color:var(--fg)">Start for free, then scale as you grow.</p>
+  <a class="hint link rv" style="--d:.2s;color:var(--muted);font-weight:400" href="/product/branching">Building an AI agent? See agent pricing <svg class="i"><use
+href="#i-chev-r"/></svg></a>
+</section>
+
+<section class="band pr-usage mark io">
+  <div class="col">
+    <div class="h40 rv" id="mau">100,000</div>
+    <div class="t13 muted rv">monthly active users</div>
+    <div class="pr-range rv" style="--d:.1s"><div class="rail"></div><div class="fillr" id="mfill"></div><input id="mrange" type="range" min="0" max="5"
+step="1" value="2" aria-label="Monthly active users"><div class="knob" id="mknob"></div></div>
+    <div class="pr-ticks rv" style="--d:.15s" id="mticks">
+      <button data-i="0">10K<span>Free</span></button><button data-i="1">50K<span>Pro</span></button><button data-i="2" class="on">100K<span>Pro</span></button><button
+data-i="3">500K<span>Team</span></button><button data-i="4">1M<span>Team</span></button><button data-i="5">Custom<span>Enterprise</span></button>
+    </div>
+    <div class="t13 rv" style="font-weight:500;color:var(--fg-accent)" id="mplan">Pro: $20/month</div>
+    <div class="t12 subtle rv">Prices shown are per month, billed annually.</div>
+  </div>
+</section>
+
+<section class="band pr-cur">
+  <div class="col"><span class="ln"></span><select id="cur" aria-label="Currency"><option value="USD">USD</option><option value="EUR">EUR</option><option
+value="GBP">GBP</option></select><span class="ln"></span></div>
+</section>
+
+<section class="band plans-band mark io">
+  <div class="col plans">
+      <div class="plan" data-plan="free">
+        <div class="ph"><h3>Free </h3><p>Perfect for passion projects &amp; simple websites.</p><div class="mau"><svg class="i"><use href="#i-users"/></svg>55,000 monthly active users</div></div>
+        <div class="pp"><div class="price"><b data-price="free">$0</b><span>/month</span></div><div class="bill"></div><a class="btn muted full" href="/sign-up">Get started</a><p
+class="note">Free projects are paused after 1 week of inactivity. Limit of 2 active projects.</p></div>
+        <div class="fl hd" style="--k:0">Get started with:</div>
+        <div class="fl" style="--k:1"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Unlimited API requests</span></div>
+        <div class="fl" style="--k:2"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>55,000 monthly active users</span></div>
+        <div class="fl" style="--k:3"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>550 MB database size<small>Shared CPU · 550 MB RAM</small></span></div>
+        <div class="fl" style="--k:4"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>5.5 GB egress</span></div>
+        <div class="fl" style="--k:5"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>5.5 GB cached egress</span></div>
+        <div class="fl" style="--k:6"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>1.1 GB file storage</span></div>
+        <div class="fl" style="--k:7"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Community support</span></div>
+      </div>
+      <div class="plan rec" data-plan="pro">
+        <div class="ph"><h3>Pro <span class="rtag">Recommended</span></h3><p>For production applications with the power to scale.</p><div class="mau"><svg
+class="i"><use href="#i-users"/></svg>110,000 monthly active users</div></div>
+        <div class="pp"><div class="price"><b data-price="pro">$20</b><span>/month</span></div><div class="bill"><label><span class="toggle" role="switch"
+aria-checked="true" data-bill="pro" tabindex="0"></span>Billed yearly</label><span class="save" data-save="pro">Save $40</span></div><a class="btn primary full"
+href="/sign-up">Subscribe</a><p class="note">First project included. Additional projects from $8/month.</p></div>
+        <div class="fl hd" style="--k:0">Everything in the Free Plan, plus:</div>
+        <div class="fl" style="--k:1"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>110,000 monthly active users<small>then $0.0026 per MAU</small></span></div>
+        <div class="fl" style="--k:2"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>8.8 GB disk size per project<small>then $0.10 per GB</small></span></div>
+        <div class="fl" style="--k:3"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>275 GB egress<small>then $0.072 per GB</small></span></div>
+        <div class="fl" style="--k:4"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>275 GB cached egress<small>then $0.024 per GB</small></span></div>
+        <div class="fl" style="--k:5"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>110 GB file storage<small>then $0.017 per GB</small></span></div>
+        <div class="fl" style="--k:6"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Email support</span></div>
+        <div class="fl" style="--k:7"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Daily backups stored for 8 days</span></div>
+        <div class="fl" style="--k:8"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>8-day log retention</span></div>
+        <div class="fl" style="--k:9"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Add Log Drains<small>additional $48 per drain, per project</small></span></div>
+      </div>
+      <div class="plan" data-plan="team">
+        <div class="ph"><h3>Team </h3><p>Add features such as SSO, control over backups, and industry certifications.</p><div class="mau"><svg class="i"><use
+href="#i-users"/></svg>110,000 monthly active users</div></div>
+        <div class="pp"><div class="price"><b data-price="team">$479</b><span>/month</span></div><div class="bill"><label><span class="toggle" role="switch"
+aria-checked="true" data-bill="team" tabindex="0"></span>Billed yearly</label><span class="save" data-save="team">Save $958</span></div><a class="btn muted full"
+href="/sign-up">Subscribe</a><p class="note">First project included. Additional projects from $8/month.</p></div>
+        <div class="fl hd" style="--k:0">Everything in the Pro Plan, plus:</div>
+        <div class="fl" style="--k:1"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>SOC2 &amp; ISO 27001</span></div>
+        <div class="fl" style="--k:2"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Project-scoped and read-only access</span></div>
+        <div class="fl" style="--k:3"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>HIPAA available as paid add-on</span></div>
+        <div class="fl" style="--k:4"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>SSO for Pushbase Dashboard</span></div>
+        <div class="fl" style="--k:5"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Supports AWS PrivateLink</span></div>
+        <div class="fl" style="--k:6"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Priority email support &amp; SLAs</span></div>
+        <div class="fl" style="--k:7"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Daily backups stored for 15 days</span></div>
+        <div class="fl" style="--k:8"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>31-day log retention</span></div>
+      </div>
+      <div class="plan" data-plan="ent">
+        <div class="ph"><h3>Enterprise </h3><p>For large-scale applications running Internet scale workloads.</p><div class="mau"><svg class="i"><use href="#i-users"/></svg>Custom usage</div></div>
+        <div class="pp"><div class="price"><b>Custom</b></div><div class="bill"></div><a class="btn muted full" href="/contact-sales">Contact sales</a></div>
+        <div class="fl hd" style="--k:0">Everything in the Team Plan, plus:</div>
+        <div class="fl" style="--k:1"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Technical Account Management</span></div>
+        <div class="fl" style="--k:2"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Uptime SLAs</span></div>
+        <div class="fl" style="--k:3"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>24×7×365 premium enterprise support</span></div>
+        <div class="fl" style="--k:4"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Private Slack channel</span></div>
+        <div class="fl" style="--k:5"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Supports AWS PrivateLink</span></div>
+        <div class="fl" style="--k:6"><span class="ck16"><svg class="i"><use href="#i-check"/></svg></span><span>Custom Security Questionnaires</span></div>
+      </div>
+  </div>
+</section>
+
+<section class="band mark io">
+  <div class="col addons">
+    <div class="rv"><div class="h20">Add-ons</div><p class="muted">Extend any paid plan with dedicated compute, read replicas, point-in-time recovery and custom domains. Add-ons are billed hourly.</p><a
+class="link" href="/contact-sales">Need more? Contact us <svg class="i"><use href="#i-chev-r"/></svg></a></div>
+    <div class="rv" style="--d:.08s"><div class="h14">Compute</div><p class="t13 muted">Dedicated CPU and memory for your database</p><div class="amt"><b
+data-price="compute">from $8</b><span class="t13 subtle">/month</span></div><a class="btn muted full" href="/sign-up">Add to project</a></div>
+    <div class="rv" style="--d:.16s"><div class="h14">Point-in-time recovery</div><p class="t13 muted">Restore to any second in the last 7–28 days</p><div
+class="amt"><b data-price="pitr">from $80</b><span class="t13 subtle">/month</span></div><a class="btn muted full" href="/sign-up">Add to project</a></div>
+  </div>
+</section>
+
+<section class="band payg mark io">
+  <div class="col">
+    <div class="tt rv"><svg class="i"><use href="#i-zap"/></svg>Pay as you go</div>
+    <p class="muted rv" style="max-width:640px">Keep building when you exceed your quota. Usage beyond the included amounts is billed per unit, up to the spend cap you set.</p>
+    <a class="link rv" href="/sign-in">Configure spend cap <svg class="i"><use href="#i-arrow-ur"/></svg></a>
+  </div>
+</section>
+
+<section class="band bb glance mark io">
+  <div class="col">
+    <h2 class="rv">Pricing at <span class="accent">a glance</span></h2>
+    <div class="row rv"><b>Monthly active users</b><span class="muted">Users who sign in or refresh a token within a billing cycle. 55,000 free, 110,000 on Pro, then $0.0026 per user.</span></div>
+    <div class="row rv" style="--d:.05s"><b>Database size</b><span class="muted">Disk used by your Postgres database. 8.8 GB included on Pro, then $0.10 per GB.</span></div>
+    <div class="row rv" style="--d:.1s"><b>Egress</b><span class="muted">Data transferred out of Pushbase. 275 GB included on Pro, then $0.072 per GB.</span></div>
+    <div class="row rv" style="--d:.15s"><b>Edge Functions</b><span class="muted">2.2M invocations included on Pro, then $1.60 per million.</span></div>
+  </div>
+</section>
+<script>PB.foot()</script>
+</div>
+<script src="/site.js?v=f95214a8"></script>
+</body>
+</html>

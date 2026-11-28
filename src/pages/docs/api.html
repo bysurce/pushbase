@@ -1,0 +1,31 @@
+<!--title: Fetch data | Pushbase API reference-->
+<!--chrome: docs-->
+<!--tab: ref-->
+<div class="d-api">
+<article class="d-art">
+  <div class="crumb">JavaScript <svg class="i"><use href="#i-chev-r"/></svg> <b>Fetch data</b></div>
+  <h1>Fetch data</h1>
+  <p class="lead2">Perform a SELECT query on the table or view.</p>
+  <span class="verb"><i>GET</i>/rest/v1/{table}</span>
+  <h3 class="d-h3">Parameters</h3>
+  <div class="io">
+    <div class="prm rv"><div><code>columns</code><small>string</small><small class="opt-l">Optional</small></div><p>The columns to retrieve, separated by commas.</p></div>
+    <div class="prm rv" style="--d:.05s"><div><code>options.head</code><small>boolean</small><small class="opt-l">Optional</small></div><p>When true, data is not returned. Useful for counts.</p></div>
+    <div class="prm rv" style="--d:.1s"><div><code>options.count</code><small>"exact" | "planned"</small><small class="opt-l">Optional</small></div><p>Count algorithm to use to count rows in the table.</p></div>
+  </div>
+  <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Queries return at most 1,000 rows by default. Use <code class="mono">.range()</code> to paginate.</span></div>
+</article>
+<aside class="d-code"><div>
+  <div class="cb"><div class="cb-h">Example request<button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="js">const { data, error } = await qb
+  .from('countries')
+  .select('name, capital')</pre></div>
+  <button class="btn sm primary run" id="runq"><svg class="i"><use href="#i-play"/></svg>Run example</button>
+  <div class="cb"><div class="cb-h"><span>Response <span class="st200" id="rstat">200 OK</span></span><button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre id="resp" data-hl="js" data-type>{
+  "data": [
+    { "name": "Japan", "capital": "Tokyo" },
+    { "name": "Canada", "capital": "Ottawa" }
+  ],
+  "status": 200
+}</pre></div>
+</div></aside>
+</div>

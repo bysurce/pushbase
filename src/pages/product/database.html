@@ -1,0 +1,66 @@
+<!--title: Database | Pushbase-->
+<section class="intro tall io">
+  <pre class="ascii a1" aria-hidden="true"></pre><pre class="ascii a2" aria-hidden="true"></pre>
+  <div class="eyebrow rv"><span class="sl">//</span><span class="ib"><svg class="i"><use href="#i-db"/></svg></span><span class="t">Database</span><span class="sl">\\</span></div>
+  <h1 class="h52 rv" style="--d:.1s">Every project is a full<br><span class="accent">Postgres</span> database</h1>
+  <p class="sub rv" style="--d:.2s">The world's most trusted relational database, with backups,<br>branching, extensions and a dashboard you'll actually enjoy.</p>
+  <div class="ctas rv" style="--d:.3s"><a class="btn primary" href="/sign-up">Start a project</a><a class="btn muted" href="/docs">Read the docs</a></div>
+</section>
+
+<section class="band dbmock mark io" id="dbmock">
+  <div class="col">
+    <div class="tbl">
+      <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="tag12">[ public.todos ]</span></div>
+      <table class="grid-t">
+        <colgroup><col style="width:90px"><col style="width:320px"><col style="width:100px"><col style="width:260px"><col></colgroup>
+        <thead><tr><th>id<small>int8</small><svg class="i"><use href="#i-sort"/></svg></th><th>task<small>text</small><svg class="i"><use href="#i-sort"/></svg></th><th>done<small>bool</small><svg class="i"><use href="#i-sort"/></svg></th><th>owner<small>uuid</small><svg class="i"><use href="#i-sort"/></svg></th><th>created_at<small>timestamptz</small><svg class="i"><use href="#i-sort"/></svg></th></tr></thead>
+        <tbody id="dbrows">
+<tr style="--k:0"><td class="m">1</td><td>Design onboarding flow</td><td class="m"><span class="bool t">true</span></td><td class="m">tim.parker</td><td class="m">2026-11-02 08:12</td></tr>
+<tr style="--k:1"><td class="m">2</td><td>Ship pricing page</td><td class="m"><span class="bool">false</span></td><td class="m">nancy.chen</td><td class="m">2026-11-03 09:45</td></tr>
+<tr style="--k:2"><td class="m">3</td><td>Write RLS policies</td><td class="m"><span class="bool t">true</span></td><td class="m">lena.park</td><td class="m">2026-11-05 10:30</td></tr>
+<tr style="--k:3"><td class="m">4</td><td>Set up edge function</td><td class="m"><span class="bool">false</span></td><td class="m">sam.reyes</td><td class="m">2026-11-06 11:00</td></tr>
+<tr style="--k:4"><td class="m">5</td><td>Connect Stripe webhook</td><td class="m"><span class="bool">false</span></td><td class="m">emma.brooks</td><td class="m">2026-11-08 13:22</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider mark io" data-i="01" data-n="FEATURES"></div>
+
+<section class="fgrid band bb mark io">
+  <div class="col">
+    <div class="row3">
+      <div class="blk"><div class="kick rv" style="--d:0s"><svg class="i"><use href="#i-table"/></svg>Table editor</div><p class="big rv" style="--d:0.08s"><b>Spreadsheet simple.</b> Create tables, edit rows and manage relations without writing SQL.</p><a class="link rv" style="--d:0.16s" href="/docs">Learn more <svg class="i"><use href="#i-chev-r"/></svg></a></div>
+      <div class="blk"><div class="kick rv" style="--d:0.08s"><svg class="i"><use href="#i-term"/></svg>SQL editor</div><p class="big rv" style="--d:0.16s"><b>Write SQL with AI.</b> Save snippets, share with your team and chart the results.</p><a class="link rv" style="--d:0.24s" href="/docs">Learn more <svg class="i"><use href="#i-chev-r"/></svg></a></div>
+      <div class="blk"><div class="kick rv" style="--d:0.16s"><svg class="i"><use href="#i-shield"/></svg>Row Level Security</div><p class="big rv" style="--d:0.24s"><b>Secure by default.</b> Policies written in SQL protect every API automatically.</p><a class="link rv" style="--d:0.32s" href="/docs/row-level-security">Learn more <svg class="i"><use href="#i-chev-r"/></svg></a></div>
+    </div>
+    <div class="row3">
+      <div class="blk"><div class="kick rv" style="--d:0s"><svg class="i"><use href="#i-archive"/></svg>Backups</div><p class="big rv" style="--d:0.08s"><b>Never lose data.</b> Daily backups and point-in-time recovery to the second.</p><a class="link rv" style="--d:0.16s" href="/docs">Learn more <svg class="i"><use href="#i-chev-r"/></svg></a></div>
+      <div class="blk"><div class="kick rv" style="--d:0.08s"><svg class="i"><use href="#i-blocks"/></svg>Extensions</div><p class="big rv" style="--d:0.16s"><b>50+ extensions.</b> PostGIS, pgvector, pg_cron and more, one click away.</p><a class="link rv" style="--d:0.24s" href="/docs">Browse extensions <svg class="i"><use href="#i-chev-r"/></svg></a></div>
+      <div class="blk"><div class="kick rv" style="--d:0.16s"><svg class="i"><use href="#i-branch"/></svg>Branching</div><p class="big rv" style="--d:0.24s"><b>Preview every change.</b> A full database for every pull request, with seed data.</p><a class="link rv" style="--d:0.32s" href="/product/branching">Learn more <svg class="i"><use href="#i-chev-r"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider mark io" data-i="02" data-n="DEVELOPERS"></div>
+
+<section class="band bb mark io">
+  <div class="col split2">
+    <div class="blk"><div class="kick rv" style="--d:0s"><svg class="i"><use href="#i-code"/></svg>Instant APIs</div><p class="big rv" style="--d:0.08s"><b>REST and GraphQL, generated.</b> Every table gets a secure, documented API the moment you create it.</p><a class="link rv" style="--d:0.16s" href="/docs/api">API reference <svg class="i"><use href="#i-chev-r"/></svg></a></div>
+    <pre class="codeblk rv" style="--d:.15s" data-type>const { data, error } = await qb
+  .<span class="k">from</span>(<span class="s">'todos'</span>)
+  .<span class="k">select</span>(<span class="s">'id, task, owner(name)'</span>)
+  .<span class="k">eq</span>(<span class="s">'done'</span>, false)
+  .<span class="k">order</span>(<span class="s">'created_at'</span>, { ascending: false })
+  .<span class="k">limit</span>(10)</pre>
+  </div>
+</section>
+
+<section class="intro io">
+  <pre class="ascii a1" aria-hidden="true"></pre><pre class="ascii a2" aria-hidden="true"></pre>
+  <div class="eyebrow rv"><span class="sl">//</span><span class="ib"><svg class="i"><use href="#i-rocket"/></svg></span><span class="t">Get started</span><span class="sl">\\</span></div>
+  <h2 class="rv" style="--d:.1s">Start building in <span class="accent hl">seconds</span></h2>
+  <p class="sub rv" style="--d:.2s">Free tier includes 550 MB of database space.</p>
+  <div class="ctas rv" style="--d:.3s"><a class="btn primary" href="/sign-up">Start your project</a><a class="btn muted" href="/contact-sales">Talk to sales</a></div>
+</section>

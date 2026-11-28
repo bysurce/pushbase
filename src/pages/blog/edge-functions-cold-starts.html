@@ -1,0 +1,21 @@
+<!--title: How we cut cold starts on Edge Functions by 60% | Pushbase Blog-->
+<!--nav: blog-->
+<div class="prog"></div>
+<section class="bp io"><article>
+  <div class="meta rv"><span class="ptag">Engineering</span>Nov 19, 2026 · 8 min read</div>
+  <h1 class="rv" style="--d:.05s">How we cut cold starts on Edge Functions by 60%</h1>
+  <div class="byl rv" style="--d:.1s"><span class="bav">TP</span><span><b>Tim Parker</b><small>Staff Engineer, Functions</small></span></div>
+  <div class="cover rv" style="--d:.15s"><span class="ctag">[ EDGE FUNCTIONS ]</span><pre class="ascii" aria-hidden="true"></pre><pre class="ascii b" aria-hidden="true"></pre></div>
+  <p>Cold starts are the tax every serverless platform pays. Over the last quarter we rebuilt how Pushbase boots isolates, and the p95 cold start for a typical function dropped from 410 ms to 160 ms.</p>
+  <p>The biggest win came from snapshotting the module graph at deploy time. Instead of parsing and linking dependencies on first request, we restore a pre-warmed heap.</p>
+  <h2>Snapshotting at deploy time</h2>
+  <div class="cb"><div class="cb-h">config.toml<button aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button></div><pre data-hl="toml" data-type># pushbase/functions/config.toml
+[functions.stripe-webhook]
+snapshot = true
+regions = [&#x27;iad&#x27;, &#x27;fra&#x27;, &#x27;sin&#x27;]</pre></div>
+  <div class="statc io"><div><span class="num" data-count="160" data-dec="0" data-suf=" ms">160 ms</span><small>p95 cold start</small></div><div><span class="num k" data-count="-60" data-dec="0" data-suf="%">-60%</span><small>vs. previous runtime</small></div></div>
+  <p>Snapshots are now on by default for every new function. Existing functions pick them up on their next deploy.</p>
+
+  <div class="share"><button class="btn sm muted" data-share="x">Share on X</button><button class="btn sm muted" data-share="copy"><svg class="i"><use href="#i-copy"/></svg>Copy link</button><a class="btn sm muted" href="/blog"><svg class="i"><use href="#i-arrow-l"/></svg>All posts</a></div>
+</article></section>
+<section class="band bb mark io"><div class="col rel"><a href="/blog/queues"><span class="l">[ RELATED ]</span><b>Queues: durable message queues in Postgres</b><span class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a><a href="/changelog"><span class="l">[ RELATED ]</span><b>Introducing the Pushbase MCP server</b><span class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a><a href="/docs/row-level-security"><span class="l">[ RELATED ]</span><b>Row Level Security performance: a field guide</b><span class="lnk">Read post <svg class="i"><use href="#i-chev-r"/></svg></span></a></div></section>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your organization | Pushbase</title>
+<meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3f520fbb">
+<script src="/chrome.js?v=da5ec4b4"></script>
+</head>
+<body class="">
+<script>PB.sprite()</script>
+<div class="au"><script>PB.auth("none")</script>
+<div class="au-step">[ STEP 01 / 03 ]<i style="--p:0.333;--p0:0.000"></i></div>
+<div class="au-t"><h1>Create your organization</h1><p>Organizations hold your projects, team and billing.</p></div>
+<form class="au-stack" data-auth="org" novalidate style="gap:20px">
+<label class="fld"><span>Organization name</span><input class="inp" id="org" placeholder="Acme Inc." required data-keep="org"></label>
+<div class="fld"><span>Type</span><div class="opts" data-opts><button type="button" class="opt on"><b>Company</b><small>For a business</small></button><button
+type="button" class="opt"><b>Personal</b><small>Side projects</small></button><button type="button" class="opt"><b>Agency</b><small>Client work</small></button></div></div>
+<label class="fld"><span>Company size</span><select class="inp"><option>Just me</option><option>2 – 10 people</option><option selected>11 – 50 people</option><option>51 – 200 people</option><option>201 – 1,000 people</option><option>1,000+ people</option></select></label>
+<button class="btn lg primary" type="submit">Continue</button>
+</form>
+<script>PB.authb()</script></div>
+<script src="/site.js?v=f95214a8"></script>
+</body>
+</html>

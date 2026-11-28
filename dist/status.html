@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status | Pushbase</title>
+<meta name="description" content="Pushbase connects your app to a full Postgres database, auth, storage and edge functions.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3f520fbb">
+<script src="/chrome.js?v=da5ec4b4"></script>
+</head>
+<body class="">
+<script>PB.sprite()</script>
+<div class="page">
+<script>PB.top("",1)</script>
+<section class="band bb mark io"><div class="col colb">
+  <div class="st-head"><pre class="ascii" aria-hidden="true"></pre><div style="display:flex;flex-direction:column;gap:14px"><div class="kicker rv"><b>//</b>Status<b>//</b></div><h1
+class="h40 rv" style="--d:.1s">Pushbase Status</h1><p class="t16 muted rv" style="--d:.15s">Live and historical uptime for every Pushbase service.</p></div>
+    <div class="ctas rv" style="--d:.2s"><button class="btn muted" id="subbtn"><svg class="i"><use href="#i-bell"/></svg> Subscribe to updates</button><a
+class="btn primary" href="/contact-sales">Report an issue</a></div></div>
+  <div class="st-ok rv"><span class="c"><svg class="i"><use href="#i-check"/></svg></span><div><div class="h20">All systems operational</div><div class="t13 muted">No incidents in the last 7 days · Updated <span
+id="upd">2 minutes</span> ago</div></div><span class="sp"></span><span class="badge">99.98% · 90 DAYS</span></div>
+  <div class="slabel"><b>[ 01 / 03 ]</b>SYSTEM STATUS</div>
+  <div class="roles-filter" id="regf" style="border-top:1px solid var(--border);border-bottom:0;align-items:center"><button class="pill-f on" data-r="all">All regions</button><button
+class="pill-f" data-r="us-east-1">us-east-1</button><button class="pill-f" data-r="eu-west-2">eu-west-2</button><button class="pill-f" data-r="ap-southeast-1">ap-southeast-1</button><button
+class="pill-f" data-r="ap-south-1">ap-south-1</button><div class="legend"><span><i style="background:var(--info)"></i>Operational</span><span><i style="background:#c98204"></i>Degraded</span><span><i
+style="background:#e5372b"></i>Outage</span></div></div>
+  <div id="svcs"><div class="svc rv" data-regions="us-east-1 eu-west-2 ap-southeast-1 ap-south-1"><div class="top"><b>API Gateway</b><svg class="i"><use
+href="#i-info"/></svg><span class="sp"></span><span class="up">99.99% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="61"
+data-o=""></div><div class="ax"><span>90 days ago</span><span>Today</span></div></div>
+<div class="svc rv" data-regions="us-east-1 eu-west-2 ap-southeast-1 ap-south-1"><div class="top"><b>Database</b><svg class="i"><use href="#i-info"/></svg><span
+class="sp"></span><span class="up">99.98% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="23,70" data-o=""></div><div
+class="ax"><span>90 days ago</span><span>Today</span></div></div>
+<div class="svc rv" data-regions="us-east-1 eu-west-2"><div class="top"><b>Auth</b><svg class="i"><use href="#i-info"/></svg><span class="sp"></span><span
+class="up">100% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="" data-o=""></div><div class="ax"><span>90 days ago</span><span>Today</span></div></div>
+<div class="svc rv" data-regions="us-east-1 eu-west-2 ap-southeast-1 ap-south-1"><div class="top"><b>Storage</b><svg class="i"><use href="#i-info"/></svg><span
+class="sp"></span><span class="up">99.97% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="44" data-o=""></div><div
+class="ax"><span>90 days ago</span><span>Today</span></div></div>
+<div class="svc rv" data-regions="us-east-1 eu-west-2 ap-southeast-1 ap-south-1"><div class="top"><b>Realtime</b><svg class="i"><use href="#i-info"/></svg><span
+class="sp"></span><span class="up">99.94% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="52" data-o="80"></div><div
+class="ax"><span>90 days ago</span><span>Today</span></div></div>
+<div class="svc rv" data-regions="us-east-1 eu-west-2"><div class="top"><b>Edge Functions</b><svg class="i"><use href="#i-info"/></svg><span class="sp"></span><span
+class="up">99.93% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="12,88" data-o=""></div><div class="ax"><span>90 days ago</span><span>Today</span></div></div>
+<div class="svc rv" data-regions="us-east-1 eu-west-2 ap-southeast-1 ap-south-1"><div class="top"><b>Branching</b><svg class="i"><use href="#i-info"/></svg><span
+class="sp"></span><span class="up">99.96% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="35" data-o=""></div><div
+class="ax"><span>90 days ago</span><span>Today</span></div></div>
+<div class="svc rv" data-regions="us-east-1 eu-west-2 ap-southeast-1 ap-south-1"><div class="top"><b>Dashboard</b><svg class="i"><use href="#i-info"/></svg><span
+class="sp"></span><span class="up">99.99% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="" data-o=""></div><div class="ax"><span>90 days ago</span><span>Today</span></div></div>
+<div class="svc rv" data-regions="us-east-1 eu-west-2"><div class="top"><b>Management API</b><svg class="i"><use href="#i-info"/></svg><span class="sp"></span><span
+class="up">100% uptime</span><span class="badge">OPERATIONAL</span></div><div class="bars90" data-d="" data-o=""></div><div class="ax"><span>90 days ago</span><span>Today</span></div></div>
+</div>
+  <div class="slabel"><b>[ 02 / 03 ]</b>SCHEDULED MAINTENANCE</div>
+  <div class="maint rv"><span class="c"><svg class="i"><use href="#i-calendar"/></svg></span><div style="display:flex;flex-direction:column;gap:6px"><h4>Postgres 17.6 rollout in eu-west-2 <span
+class="badge y">SCHEDULED</span></h4><span class="md">Dec 3, 2026 · 02:00 – 04:00 UTC</span><p class="t13 muted">Projects will be upgraded in place. Expect a short reconnect of under 30 seconds per project. No action needed.</p></div></div>
+  <div class="slabel"><b>[ 03 / 03 ]</b>PAST INCIDENTS</div>
+  <div class="inc rv"><h4>Nov 28, 2026</h4><p class="t13 muted">No incidents reported.</p></div>
+  <div class="inc rv"><h4>Nov 26, 2026</h4><div class="ti">Elevated cold starts for Edge Functions in ap-southeast-1 <span class="badge">RESOLVED</span><span
+class="badge g">EDGE FUNCTIONS</span></div>
+    <div class="upd"><b class="r">Resolved</b><div>Cold start times are back to normal. We rolled back a runtime image that missed the snapshot cache.<small>Nov 26 · 16:42 UTC</small></div></div><div
+class="upd"><b class="">Monitoring</b><div>A fix has been deployed and we are watching p95 latency.<small>Nov 26 · 16:05 UTC</small></div></div><div class="upd"><b
+class="">Investigating</b><div>Some functions in ap-southeast-1 are seeing cold starts above 1 second.<small>Nov 26 · 15:31 UTC</small></div></div></div>
+  <div class="inc rv"><h4>Nov 19, 2026</h4><div class="ti">Degraded Realtime connections in us-east-1 <span class="badge">RESOLVED</span><span class="badge g">REALTIME</span></div>
+    <div class="upd"><b class="r">Resolved</b><div>All Realtime nodes are healthy. A full write-up will follow on the blog.<small>Nov 19 · 10:12 UTC</small></div></div><div
+class="upd"><b class="">Identified</b><div>A node pool ran out of file descriptors after a config change. Scaling out now.<small>Nov 19 · 09:40 UTC</small></div></div><div
+class="upd"><b class="">Investigating</b><div>Clients may see dropped WebSocket connections and slow reconnects.<small>Nov 19 · 09:18 UTC</small></div></div></div>
+  <div class="inc" style="flex-direction:row;justify-content:space-between"><span class="t13 muted">Showing the last 14 days</span><a class="link" href="/blog">Incident history →</a></div>
+</div></section>
+<script>PB.foot()</script>
+</div>
+<script src="/site.js?v=f95214a8"></script>
+</body>
+</html>

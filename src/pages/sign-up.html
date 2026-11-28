@@ -1,0 +1,14 @@
+<!--title: Create your account | Pushbase-->
+<!--chrome: auth-->
+<!--top: signin-->
+<div class="au-t"><h1>Create your account</h1><p>Start free. No credit card required.</p></div>
+<div class="au-stack"><a class="btn lg muted" href="/connect-github"><svg class="i"><use href="#i-github"/></svg>Continue with GitHub</a><a class="btn lg muted" href="/connect-github?p=google"><svg class="i"><use href="#i-google"/></svg>Continue with Google</a></div>
+<div class="au-or">or</div>
+<form class="au-stack" data-auth="signup" novalidate style="gap:20px">
+<label class="fld"><span>Email</span><input class="inp" id="email" type="email" placeholder="you@company.com" autocomplete="email" required data-keep="email"></label>
+<label class="fld"><span>Password</span><span class="pw"><input class="inp" id="pass" type="password" placeholder="Create a password" autocomplete="new-password" required><button type="button" data-eye aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></span></label>
+<div class="meter" id="meter" hidden><div class="bars"><i></i><i></i><i></i><i></i></div><small>&nbsp;</small></div>
+<ul class="rules" id="rules" hidden><li data-r="len"><svg class="i"><use href="#i-check-circle"/></svg>8 characters or more</li><li data-r="case"><svg class="i"><use href="#i-check-circle"/></svg>Uppercase and lowercase letters</li><li data-r="num"><svg class="i"><use href="#i-check-circle"/></svg>A number</li><li data-r="sym"><svg class="i"><use href="#i-check-circle"/></svg>A special character (e.g. !?&lt;&gt;@#$%)</li></ul>
+<button class="btn lg primary" type="submit">Create account</button>
+</form>
+<p class="au-legal">By continuing, you agree to Pushbase’s <a href="/enterprise">Terms of Service</a> and <a href="/enterprise">Privacy Policy</a>, and to receive periodic emails with updates.</p>
