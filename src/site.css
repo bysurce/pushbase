@@ -1952,3 +1952,6 @@ html.tt,html.tt *,html.tt *::before,html.tt *::after{transition:background-color
 .mob-i{display:none!important}
 @media (max-width:640px){.mob-i{display:inline-flex!important}.dsk-i{display:none!important}
   .wcmp .cr .i{display:none}}
+/* text selection: light orange */
+::selection{background:var(--accent-soft-strong);color:var(--fg)}
+.orange ::selection,.m-ai ::selection,.m-feat .cv ::selection{background:rgba(255,255,255,.85);color:#262626}
