@@ -1782,3 +1782,8 @@ html.tt,html.tt *,html.tt *::before,html.tt *::after{transition:background-color
   .ctas .btn{height:40px;border-radius:10px;font-size:14px;padding:0 16px;width:100%}
   .sub br,.lead br,p br.d{display:none}
 }
+
+/* focus: no ring on mouse/touch, clear accent ring for keyboard */
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.inp:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}

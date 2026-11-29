@@ -38,7 +38,8 @@ $$('#h1 [data-w]').forEach(s => {
 /* ---- segmented control ---- */
 function slider(container, btnSel, thumbSel, onPick) {
   const th = $(thumbSel, container), btns = $$(btnSel, container);
-  const place = b => { th.style.left = b.offsetLeft + (b.parentElement !== container ? b.parentElement.offsetLeft : 0) + 'px'; th.style.width = b.offsetWidth + 'px'; };
+  const place = b => { if (!b || !container.offsetWidth) return; const cr = container.getBoundingClientRect(), r = b.getBoundingClientRect(); th.style.left = (r.left - cr.left + container.scrollLeft) + 'px'; th.style.width = r.width + 'px'; };
+  if ('ResizeObserver' in window) new ResizeObserver(() => place(btns.find(b => b.classList.contains('on')))).observe(container);
   const pick = (b, user) => { btns.forEach(x => x.classList.toggle('on', x === b)); place(b); onPick && onPick(b, user); };
   btns.forEach(b => b.addEventListener('click', () => pick(b, true)));
   addEventListener('resize', () => place(btns.find(b => b.classList.contains('on'))));
