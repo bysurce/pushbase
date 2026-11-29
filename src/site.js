@@ -234,7 +234,7 @@ function countUp(el) {
 /* ---- section dividers: type label ---- */
 function setupDivider(d) {
   d.innerHTML = `<div class="row"></div><div class="cl"></div><div class="scan"></div><div class="tick"></div>
-    <div class="lab"><span>[</span><span class="n">${d.dataset.i}</span><span>/ 07 ]  ·</span><span class="nm"></span></div>`;
+    <div class="lab"><span>[</span><span class="n">${d.dataset.i}</span><span>/ ${d.dataset.t || '07'} ]  ·</span><span class="nm"></span></div>`;
 }
 async function typeDivider(d) {
   const nm = $('.nm', d), txt = d.dataset.n;

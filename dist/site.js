@@ -68,17 +68,17 @@ vwxyz0123456789*#";n||setInterval(()=>{let c=0;const p=setInterval(()=>{s.textCo
 "open");l(".qa",e.closest(".qs")).forEach(c=>c.classList.remove("open")),a||e.classList.add("open")}));function b(s){const e=+s.dataset.count,a=+s.dataset.dec,c=s.
 dataset.suf;if(n)return;const p=performance.now(),L=1800,g=S=>{const T=Math.min(1,(S-p)/L),X=1-Math.pow(1-T,4);s.textContent=(e*X).toFixed(a)+c,T<1&&requestAnimationFrame(
 g)};requestAnimationFrame(g)}function f(s){s.innerHTML=`<div class="row"></div><div class="cl"></div><div class="scan"></div><div class="tick"></div>
-    <div class="lab"><span>[</span><span class="n">${s.dataset.i}</span><span>/ 07 ]  \xB7</span><span class="nm"></span></div>`}async function x(s){const e=o("\
-.nm",s),a=s.dataset.n;if(n){e.textContent=a;return}s.classList.add("typing"),await new Promise(c=>setTimeout(c,350));for(let c=0;c<=a.length;c++)e.textContent=a.
-slice(0,c),await new Promise(p=>setTimeout(p,45));setTimeout(()=>s.classList.remove("typing"),900)}l(".divider").forEach(f);const A=["                          \
-                                                          ","                                                                                    ","            \
-                                                                   .--::","                                                                         :-.:-=::==-",
-"                                                         .. -- .-:::-: :--==-.=.-x--","                                                      :-::-=.:=.-+::+::.\
--=-+xXxXXXXx","                        . .   .                     ::::=-.-x+---xXx-x-.X-=:=:XX+XXx","    .....  .. ..  .. ...:::.:::...                .::-+=x+\
-=xxx==XXXX+x:X+x+X:+:X=+X+","  :.: .-.:::. :: . .- ==-===- ---.:..           .:-:=+.X+==:X+.X:xXxxXX:.:xXX=Xx:+Xx","::-:=:--:+=:: :-:.==-:=-.++x+.:=- :: ...    \
-  ..:=++X==:x.XX+.XXxx:XxXxX=X+.xX.X=X+.","-:-==-x+xx++.=-:+=:=-X=-=X.=X=-Xx-:=:::. :.:-.: .-=.X+=Xx:X=XXXXX+:+:XxXXX=+XXx=X+XX","++=XxXXx++X.+=x=.XX-XXxxX=x+.X\
-.X+:xx=.+.:=. :=++.=.+XxXXX:+X.=:X+XX+x+xXXX+X=X=:XXxX","=XXXXx+Xx=X+X:+X=XXx++XXX.+xX+XxX=x+X=----===-.XxXXXXXX.XX:X+XXX.x.=+xxXXxX+X:x+:Xxx"],q=" .:-=+xX",C=A.
-map(s=>[...s].map(e=>Math.max(0,q.indexOf(e)))),h=A[0].length,y=l(".ascii");y.forEach((s,e)=>{s.textContent=A.join(`
+    <div class="lab"><span>[</span><span class="n">${s.dataset.i}</span><span>/ ${s.dataset.t||"07"} ]  \xB7</span><span class="nm"></span></div>`}async function x(s){
+const e=o(".nm",s),a=s.dataset.n;if(n){e.textContent=a;return}s.classList.add("typing"),await new Promise(c=>setTimeout(c,350));for(let c=0;c<=a.length;c++)e.textContent=
+a.slice(0,c),await new Promise(p=>setTimeout(p,45));setTimeout(()=>s.classList.remove("typing"),900)}l(".divider").forEach(f);const A=["                        \
+                                                            ","                                                                                    ","          \
+                                                                     .--::","                                                                         :-.:-=::==\
+-","                                                         .. -- .-:::-: :--==-.=.-x--","                                                      :-::-=.:=.-+::+\
+::.-=-+xXxXXXXx","                        . .   .                     ::::=-.-x+---xXx-x-.X-=:=:XX+XXx","    .....  .. ..  .. ...:::.:::...                .::-+\
+=x+=xxx==XXXX+x:X+x+X:+:X=+X+","  :.: .-.:::. :: . .- ==-===- ---.:..           .:-:=+.X+==:X+.X:xXxxXX:.:xXX=Xx:+Xx","::-:=:--:+=:: :-:.==-:=-.++x+.:=- :: ... \
+     ..:=++X==:x.XX+.XXxx:XxXxX=X+.xX.X=X+.","-:-==-x+xx++.=-:+=:=-X=-=X.=X=-Xx-:=:::. :.:-.: .-=.X+=Xx:X=XXXXX+:+:XxXXX=+XXx=X+XX","++=XxXXx++X.+=x=.XX-XXxxX=x\
++.X.X+:xx=.+.:=. :=++.=.+XxXXX:+X.=:X+XX+x+xXXX+X=X=:XXxX","=XXXXx+Xx=X+X:+X=XXx++XXX.+xX+XxX=x+X=----===-.XxXXXXXX.XX:X+XXX.x.=+xxXXxX+X:x+:Xxx"],q=" .:-=+xX",
+C=A.map(s=>[...s].map(e=>Math.max(0,q.indexOf(e)))),h=A[0].length,y=l(".ascii");y.forEach((s,e)=>{s.textContent=A.join(`
 `),s._ph=e*17,s._sp=.55+e%3*.12});const E=new Set,k=new IntersectionObserver(s=>s.forEach(e=>e.isIntersecting?E.add(e.target):E.delete(e.target)),{rootMargin:"1\
 00px"});if(y.forEach(s=>k.observe(s)),!n){let s=0;const e=a=>{requestAnimationFrame(e),!(a-s<70)&&(s=a,E.forEach(c=>{const p=(a/1e3*c._sp*24+c._ph)%(h+30)-15;c.
 textContent=C.map((L,g)=>L.map((S,T)=>{if(!S)return" ";const X=T-p-(12-g)*.9;let I=S+Math.round(2.4*Math.exp(-(X*X)/40));return Math.random()<.015&&(I+=Math.random()<

@@ -105,7 +105,7 @@ def nav(active):
       {a('/blog','Blog','blog')}
       {a('/playground','Playground','playground')}
     </div>
-    <div class="right">{THM_TOGGLE}<a class="btn sm muted" href="/sign-up">Sign up</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></div>
+    <div class="right"><a class="gh-stars" href="https://github.com/bysurce/pushbase" target="_blank" rel="noopener" aria-label="Pushbase on GitHub, 48.2K stars"><svg class="i"><use href="#i-github"/></svg>48.2K</a>{THM_TOGGLE}<a class="btn sm muted" href="/sign-up">Sign up</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></div>
   </nav>
   {PRODUCTS}
   {RESOURCES}
@@ -322,6 +322,7 @@ DESCS = {
  'pricing.html': 'Start free and scale as you grow. Compare Pushbase Free, Pro, Team and Enterprise plans, usage-based add-ons and pay-as-you-go pricing.',
  'product/database.html': 'Every Pushbase project is a full Postgres database with a table editor, Row Level Security, daily backups, point-in-time recovery and branching.',
  'product/branching.html': 'Pushbase Data Branching gives every pull request a masked copy of production. Copies take seconds at any size, with sensitive data masked by default.',
+ 'why-pushbase.html': 'Why Pushbase: every change, by a person or an AI agent, runs first on a masked play copy of your real data and only reaches production once approved.',
  'customers.html': 'See how teams from weekend projects to enterprises build and scale on Pushbase, with customer stories, results and the products they use.',
  'enterprise.html': 'Pushbase for Enterprise: SOC 2 Type II, HIPAA, SSO and SAML, data residency, dedicated support and SLAs for mission-critical Postgres.',
  'careers.html': 'Join Pushbase. We are a fully remote team across 30 countries building the backend for the next million apps. See open roles.',
@@ -393,7 +394,7 @@ def write_seo_files():
     for p in sorted(glob.glob(os.path.join(SRC, 'pages', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, os.path.join(SRC, 'pages')).replace(os.sep, '/')
         if rel in NOINDEX: continue
-        pri = '1.0' if rel == 'index.html' else '0.9' if rel in ('pricing.html', 'product/database.html', 'product/branching.html') else '0.7' if rel.startswith(('docs/', 'blog/')) else '0.6' if rel in ('sign-in.html', 'sign-up.html') else '0.8'
+        pri = '1.0' if rel == 'index.html' else '0.9' if rel in ('pricing.html', 'why-pushbase.html', 'product/database.html', 'product/branching.html') else '0.7' if rel.startswith(('docs/', 'blog/')) else '0.6' if rel in ('sign-in.html', 'sign-up.html') else '0.8'
         lm = POSTS[rel][0] if rel in POSTS else today
         urls.append(f'  <url><loc>{url_for(rel)}</loc><lastmod>{lm}</lastmod><priority>{pri}</priority></url>')
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')

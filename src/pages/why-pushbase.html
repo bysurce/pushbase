@@ -1,0 +1,97 @@
+<!--title: Why Pushbase | Pushbase-->
+<!--nav: why-->
+<section class="whero io">
+  <div class="grid" id="grid" data-h="420" aria-hidden="true"></div>
+  <div class="hero-c">
+    <span class="npill"><span class="badge y">NEW</span>Why Pushbase</span>
+    <h1 class="wh1">A play copy and a real copy.<br><span class="l2">Ship without the 2 a.m. fire.</span></h1>
+    <p class="lead">Every change, by a person or an AI agent, is tried first on a masked copy of your real data. It reaches production only once it works and a person approves it.</p>
+    <div class="ctas"><a class="btn primary" href="/sign-up">Start your project</a><a class="btn muted" href="#how">See how it works</a></div>
+  </div>
+</section>
+
+<div class="wwrap">
+<div class="wdiv"><span class="n">[ 01 / 06 ]</span><span>The problem</span></div>
+<section class="wcells c4 io">
+  <div class="wc rv"><span class="k">[ 01 ]</span><svg class="i"><use href="#i-layers"/></svg><h3>Staging lies.</h3><p>A few hundred fake rows behave nothing like millions of real ones. Slow queries and table locks only show up in production.</p><div class="ft">STAGING 300 ROWS · PRODUCTION 4.2M</div></div>
+  <div class="wc rv"><span class="k">[ 02 ]</span><svg class="i"><use href="#i-lock"/></svg><h3>Real data can’t be shared.</h3><p>Copying customer data to laptops and test servers is a privacy and legal risk, so most teams never test on it.</p><div class="ft">EMAIL · NAME · PHONE · CARD</div></div>
+  <div class="wc rv"><span class="k">[ 03 ]</span><svg class="i"><use href="#i-sparkles"/></svg><h3>AI agents move fast.</h3><p>Agents act quickly and confidently. One wrong command can delete a table before anyone has looked at it.</p><div class="ft bad">DROP TABLE orders;</div></div>
+  <div class="wc rv"><span class="k">[ 04 ]</span><svg class="i"><use href="#i-clock"/></svg><h3>Getting data back is slow.</h3><p>Point-in-time recovery replaces your current state. On Supabase, Free has no daily backups; Pro keeps 7 days and Team 14.</p><div class="ft">RESTORE = ROLL EVERYTHING BACK</div></div>
+</section>
+<section class="wquote io">
+  <pre class="ascii a2" aria-hidden="true"></pre>
+  <span class="kk2 rv">A FAMILIAR STORY · ILLUSTRATIVE</span>
+  <blockquote class="rv" style="--d:.08s">“The migration passed on staging. In production it locked the orders table for 20 minutes, and the team was firefighting until 2 a.m.”</blockquote>
+  <div class="wtl rv" style="--d:.16s"><span><em>14:02</em>MIGRATION MERGED</span><svg class="i"><use href="#i-arrow-r"/></svg><span><em>14:03</em><b>ORDERS TABLE LOCKED</b></span><svg class="i"><use href="#i-arrow-r"/></svg><span><em>14:23</em>CHECKOUT BACK UP</span><svg class="i"><use href="#i-arrow-r"/></svg><span><em>02:00</em>POSTMORTEM</span></div>
+  <p class="rv" style="--d:.24s">With Pushbase, that migration runs first on a play copy with real row counts. The lock shows up there, not in front of your customers.</p>
+</section>
+
+<div id="how"></div>
+<div class="wdiv"><span class="n">[ 02 / 06 ]</span><span>How it works</span></div>
+<section class="wflow io">
+  <div class="steps">
+    <div class="ws rv"><span class="sn">STEP 01</span><b><svg class="i"><use href="#i-db"/></svg>Real data</b><span class="sd">LIVE · CUSTOMERS</span></div>
+    <div class="wa"><span>SECONDS</span><i><svg class="i"><use href="#i-chev-r"/></svg></i></div>
+    <div class="ws acc rv"><span class="sn">STEP 02</span><b><svg class="i"><use href="#i-shield"/></svg>Play copy</b><span class="sd">PRIVATE DETAILS MASKED</span></div>
+    <div class="wa"><span>TRY</span><i><svg class="i"><use href="#i-chev-r"/></svg></i></div>
+    <div class="ws rv"><span class="sn">STEP 03</span><b><svg class="i"><use href="#i-sparkles"/></svg>Agent or developer</b><span class="sd">TRIES THE CHANGE</span></div>
+    <div class="wa"><span>CHECK</span><i><svg class="i"><use href="#i-chev-r"/></svg></i></div>
+    <div class="ws rv"><span class="sn">STEP 04</span><b><svg class="i"><use href="#i-check-circle"/></svg>Works and approved?</b><span class="sd">CHECKS + A PERSON</span></div>
+    <div class="wa"><span>YES</span><i><svg class="i"><use href="#i-chev-r"/></svg></i></div>
+    <div class="ws rv"><span class="sn">STEP 05</span><b><svg class="i"><use href="#i-rocket"/></svg>Change goes live</b><span class="sd">ONLY THE CHANGE, NO DATA</span></div>
+  </div>
+  <div class="retry rv"><svg class="i"><use href="#i-refresh"/></svg>NOT YET?  FIX IT AND RETRY ON THE PLAY COPY. REAL DATA IS NEVER TOUCHED.</div>
+</section>
+<section class="wcells c3 io">
+  <div class="wc rv"><span class="k">[ 01 ]</span><svg class="i"><use href="#i-zap"/></svg><h3>Copied in seconds.</h3><p>Every pull request, agent session or experiment gets its own play copy of real data. Copies share storage, so size doesn’t slow them down.</p></div>
+  <div class="wc rv"><span class="k">[ 02 ]</span><svg class="i"><use href="#i-shield"/></svg><h3>Masked by default.</h3><p>Names, emails, phones and cards are replaced with realistic fake values. IDs stay the same, so joins and queries still work.</p></div>
+  <div class="wc rv"><span class="k">[ 03 ]</span><svg class="i"><use href="#i-check-circle"/></svg><h3>Only the change goes live.</h3><p>When it works and a person approves, Pushbase applies the change itself, like a new column or a fix. Real data is never handed over.</p></div>
+</section>
+
+<div class="wdiv"><span class="n">[ 03 / 06 ]</span><span>Compare</span></div>
+<section class="cmp2 wcmp io">
+  <div class="col">
+    <div class="ch"><span></span><span>Firebase</span><span>Supabase</span><span>Neon</span><span class="pb">Pushbase</span></div>
+    <div class="cr rv"><span class="lbl">What it is</span><span class=""><em>Google’s app backend</em></span><span class=""><em>All-in-one backend on Postgres</em></span><span class=""><em>Postgres database only</em></span><span class="pb"><em>All-in-one on Postgres</em></span></div><div class="cr rv"><span class="lbl">Database</span><span class=""><em>NoSQL</em></span><span class=""><em>Postgres</em></span><span class=""><em>Postgres</em></span><span class="pb"><em>Postgres</em></span></div><div class="cr rv"><span class="lbl">Logins, files, live updates</span><span class=""><svg class="i ok"><use href="#i-check-circle"/></svg><em>Yes</em></span><span class=""><svg class="i ok"><use href="#i-check-circle"/></svg><em>Yes</em></span><span class=""><svg class="i no"><use href="#i-x"/></svg><em>Not the focus</em></span><span class="pb"><svg class="i pb"><use href="#i-check-circle"/></svg><em>Yes</em></span></div><div class="cr rv"><span class="lbl">A test copy for every change</span><span class=""><svg class="i no"><use href="#i-x"/></svg><em>No</em></span><span class=""><svg class="i pt"><use href="#i-alert-tri"/></svg><em>Yes, but empty by default. Real data is opt-in, with no masking</em></span><span class=""><svg class="i ok"><use href="#i-check-circle"/></svg><em>Yes, with real data</em></span><span class="pb"><svg class="i pb"><use href="#i-check-circle"/></svg><em>Yes, real data on every pull request</em></span></div><div class="cr rv"><span class="lbl">Private data scrambled</span><span class=""><svg class="i no"><use href="#i-x"/></svg><em>No</em></span><span class=""><svg class="i no"><use href="#i-x"/></svg><em>No</em></span><span class=""><svg class="i pt"><use href="#i-alert-tri"/></svg><em>Yes, in beta</em></span><span class="pb"><svg class="i pb"><use href="#i-check-circle"/></svg><em>Yes, on by default</em></span></div><div class="cr rv"><span class="lbl">Built for AI agents</span><span class=""><svg class="i pt"><use href="#i-alert-tri"/></svg><em>Partly</em></span><span class=""><svg class="i pt"><use href="#i-alert-tri"/></svg><em>Partly</em></span><span class=""><svg class="i pt"><use href="#i-alert-tri"/></svg><em>Agents can create projects with no sign-up</em></span><span class="pb"><svg class="i pb"><use href="#i-check-circle"/></svg><em>Agents only ever work on masked copies</em></span></div>
+    <p class="csrc">Sources: <a href="https://supabase.com/docs/guides/deployment/branching/overview" rel="noopener" target="_blank">Supabase branching overview</a> · <a href="https://supabase.com/docs/guides/platform/backups" rel="noopener" target="_blank">Supabase database backups</a> · <a href="https://neon.com/docs/workflows/data-anonymization" rel="noopener" target="_blank">Neon data anonymization</a> · <a href="https://neon.com/docs/reference/claimable-neon" rel="noopener" target="_blank">Claimable Neon</a></p>
+  </div>
+</section>
+<section class="wcells c3 io">
+  <div class="wc rv"><span class="k">VS FIREBASE</span><h3>Real SQL, no lock-in.</h3><p>Postgres instead of a proprietary NoSQL store, and nothing that ties you to Google.</p></div>
+  <div class="wc rv"><span class="k">VS SUPABASE</span><h3>Same toolbox, safer changes.</h3><p>Database, logins, files and live updates, plus a safe copy of real data for every change.</p></div>
+  <div class="wc rv"><span class="k">VS NEON</span><h3>More than a database.</h3><p>Everything an app needs, from auth to storage, not just the database underneath.</p></div>
+</section>
+
+<div class="wdiv"><span class="n">[ 04 / 06 ]</span><span>Who it’s for</span></div>
+<section class="wcells c3 io">
+  <div class="wc rv"><span class="k">[ 01 ]</span><svg class="i"><use href="#i-sparkles"/></svg><h3>AI agent builders</h3><p>You let Claude Code, Cursor or your own agents change the database. They get a masked copy to work on, and a person signs off before anything goes live.</p><div class="ft chipf"><div class="chips"><span>CLAUDE CODE</span><span>CURSOR</span><span>LOVABLE</span><span>V0</span></div></div></div>
+  <div class="wc rv"><span class="k">[ 02 ]</span><svg class="i"><use href="#i-users"/></svg><h3>Small, fast teams</h3><p>You ship every day and can’t afford a staging setup that lies. Every pull request gets a masked copy of real data in seconds.</p><div class="ft chipf"><div class="chips"><span>GITHUB</span><span>CLI</span><span>DASHBOARD</span></div></div></div>
+  <div class="wc rv"><span class="k">[ 03 ]</span><svg class="i"><use href="#i-msg"/></svg><h3>Set up with you</h3><p>We’re onboarding our first 100 teams by hand: connect your database, mask it, and query it with generated types.</p><div class="ft chipf"><div class="chips"><span>TEMPLATES</span><span>DEMO VIDEOS</span><span>TYPES</span></div></div></div>
+</section>
+<section class="wquote short io">
+  <pre class="ascii a2" aria-hidden="true"></pre>
+  <span class="kk2 rv">THE SHORT VERSION</span>
+  <blockquote class="rv" style="--d:.08s">Pushbase is the backend you already know, on Postgres, plus a safe copy of your real data for every change. Agents build on the copy. A person approves. Only the change goes live.</blockquote>
+</section>
+
+<div class="wdiv"><span class="n">[ 05 / 06 ]</span><span>Glossary</span></div>
+<section class="wgloss io">
+  <div class="wg rv"><b>Postgres</b><p>A popular open-source database. Pushbase runs on it, so your data stays plain SQL you can take anywhere.</p></div>
+  <div class="wg rv"><b>Production</b><p>The live app and the real data your customers use.</p></div>
+  <div class="wg rv"><b>Staging</b><p>A practice version of the app, usually filled with a small set of fake data.</p></div>
+  <div class="wg rv"><b>Branch</b><p>A separate copy of the database made for one change, so the work never touches production.</p></div>
+  <div class="wg rv"><b>Masking</b><p>Replacing private details like names, emails and card numbers with realistic fake values.</p></div>
+  <div class="wg rv"><b>Migration</b><p>A script that changes the shape of the database, like adding a column.</p></div>
+  <div class="wg rv"><b>Pull request</b><p>A proposed code change that a teammate reviews before it’s merged.</p></div>
+  <div class="wg rv"><b>AI agent</b><p>Software, like Claude Code or Cursor, that writes and runs changes on your behalf.</p></div>
+  <div class="wg rv"><b>Point-in-time recovery</b><p>Rolling the whole database back to an earlier moment. It replaces everything since then.</p></div>
+</section>
+
+<div class="wdiv"><span class="n">[ 06 / 06 ]</span><span>Get started</span></div>
+<section class="wcta io">
+  <pre class="ascii a2" aria-hidden="true"></pre>
+  <h2 class="rv">Try it on a play copy</h2>
+  <p class="rv" style="--d:.08s">Start free. Connect your app, make a masked copy of your data, and let your agents build on it.</p>
+  <div class="ctas rv" style="--d:.16s"><a class="btn primary" href="/sign-up">Start your project</a><a class="btn muted dsk-i" href="/contact-sales">Talk to sales</a><a class="btn muted mob-i" href="#how">See how it works</a></div>
+</section>
+</div>
