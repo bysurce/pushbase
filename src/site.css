@@ -64,7 +64,7 @@ section,header,footer,.divider{position:relative;z-index:1}
 
 .navwrap{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);padding:8px 0;background:transparent;transition:background .3s,backdrop-filter .3s}
 .navwrap.stuck{background:var(--glass);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
-nav.site{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;animation:dropIn .7s .1s var(--ease) both}
+nav.site{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;animation:dropIn .7s .1s var(--ease) backwards}
 .brand{width:220px;display:flex;align-items:center}
 .brand svg{height:26px;width:auto}
 .brand .mk{transition:transform .5s var(--ease)}
