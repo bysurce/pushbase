@@ -247,10 +247,10 @@ def page(meta, body, v):
 <meta name="twitter:image" content="https://pushbase.io/og-3.jpg">
 <meta name="theme-color" content="#fafcfe" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#020711" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.ico?v=4" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=4">
+<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=5">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
