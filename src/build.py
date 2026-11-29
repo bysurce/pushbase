@@ -252,11 +252,9 @@ def page(meta, body, v):
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=6">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/fonts/Calamantus-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light dark">
 <script>try{{var t=localStorage.getItem("pb-theme");if(t!="light"&&t!="dark"&&t!="system")t="dark";var d=document.documentElement;d.dataset.pref=t;if(t=="system")delete d.dataset.theme;else d.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="/site.css?v={v['css']}">
