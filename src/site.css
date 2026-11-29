@@ -1953,5 +1953,7 @@ html.tt,html.tt *,html.tt *::before,html.tt *::after{transition:background-color
 @media (max-width:640px){.mob-i{display:inline-flex!important}.dsk-i{display:none!important}
   .wcmp .cr .i{display:none}}
 /* text selection: light orange */
-::selection{background:var(--accent-soft-strong);color:var(--fg)}
+::selection{background:rgba(255,77,0,.16);color:var(--fg-accent)}
+:root[data-theme="dark"] ::selection{background:rgba(255,106,42,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ::selection{background:rgba(255,106,42,.24)}}
 .orange ::selection,.m-ai ::selection,.m-feat .cv ::selection{background:rgba(255,255,255,.85);color:#262626}
