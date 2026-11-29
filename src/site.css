@@ -1519,8 +1519,8 @@ html.tt,html.tt *,html.tt *::before,html.tt *::after{transition:background-color
 .m-ai .btn{background:#fff;color:#13202c;border:1px solid var(--border);position:relative}
 .m-ai .ascii{position:absolute;inset:auto 0 0 0;color:#fff;opacity:.35;font-size:10px;line-height:11px;pointer-events:none}
 .m-stats{padding:0 28px;display:grid;grid-template-columns:1fr 1fr}
-.m-stats>div{padding:20px 16px;display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--border)}
-.m-stats>div:nth-child(odd){border-right:1px solid var(--border)}
+.m-stats>div,.m-stats>a{padding:20px 16px;display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--border)}
+.m-stats>:nth-child(odd){border-right:1px solid var(--border)}
 .m-stats b{font-size:28px;line-height:32px;letter-spacing:-.025em;font-weight:500;color:var(--accent)}
 .m-stats span{font-size:12px;line-height:18px;color:var(--muted)}
 .m-cta{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 32px;text-align:center;border-top:1px solid var(--border)}
@@ -1955,3 +1955,4 @@ html.tt,html.tt *,html.tt *::before,html.tt *::after{transition:background-color
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ::selection{background:rgba(126,176,220,.24)}}
 .orange ::selection,.m-ai ::selection,.m-feat .cv ::selection{background:rgba(255,255,255,.85);color:#13202c}
 
+.m-cta p a,.wcta p a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
