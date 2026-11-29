@@ -1958,8 +1958,3 @@ html.tt,html.tt *,html.tt *::before,html.tt *::after{transition:background-color
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ::selection{background:rgba(126,176,220,.24)}}
 .orange ::selection,.m-ai ::selection,.m-feat .cv ::selection{background:rgba(255,255,255,.85);color:#13202c}
 
-/* logo mark: dark by default, brand blue when active */
-.mk .mf,.mk .mb{fill:var(--logo);transition:fill .2s var(--ease),opacity .2s var(--ease)}
-.mk .mb{opacity:.55}
-a:hover .mk .mf,a:active .mk .mf,a:focus-visible .mk .mf{fill:var(--accent)}
-a:hover .mk .mb,a:active .mk .mb,a:focus-visible .mk .mb{fill:#4c9be8;opacity:1}

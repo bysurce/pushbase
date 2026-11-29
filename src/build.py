@@ -227,7 +227,7 @@ def page(meta, body, v):
     chrome = meta.get('chrome', 'site')
     ann = '1' if meta.get('announce', '1') == '1' else '0'
     head = f'''<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-pref="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -245,12 +245,11 @@ def page(meta, body, v):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="https://pushbase.io/og-3.jpg">
-<meta name="theme-color" content="#fafcfe" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#020711" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.ico?v=5" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=5">
+<meta name="theme-color" content="#020711">
+<link rel="icon" href="/favicon.ico?v=6" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=6">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Calamantus-Regular.woff" as="font" type="font/woff" crossorigin>
@@ -259,7 +258,7 @@ def page(meta, body, v):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light dark">
-<script>try{{var t=localStorage.getItem("pb-theme");if(t!="light"&&t!="dark")t="system";var d=document.documentElement;d.dataset.pref=t;if(t!="system")d.dataset.theme=t}}catch(e){{document.documentElement.dataset.pref="system"}}</script>
+<script>try{{var t=localStorage.getItem("pb-theme");if(t!="light"&&t!="dark"&&t!="system")t="dark";var d=document.documentElement;d.dataset.pref=t;if(t=="system")delete d.dataset.theme;else d.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="/site.css?v={v['css']}">
 <script src="/chrome.js?v={v['chrome']}"></script>
 </head>
