@@ -237,14 +237,14 @@ def page(meta, body, v):
 <meta property="og:site_name" content="Pushbase">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://pushbase.io/og.jpg">
+<meta property="og:image" content="https://pushbase.io/og-2.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="771">
-<meta property="og:image:alt" content="Pushbase — The data infrastructure for the new era of software.">
+<meta property="og:image:height" content="715">
+<meta property="og:image:alt" content="Pushbase logo — the data for the new era of software.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="https://pushbase.io/og.jpg">
+<meta name="twitter:image" content="https://pushbase.io/og-2.jpg">
 <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -378,7 +378,7 @@ def jsonld(rel, title, desc):
     if rel in POSTS:
         d, a = POSTS[rel]
         g.append({'@type': 'BlogPosting', 'headline': title.split(' | ')[0], 'description': desc, 'datePublished': d, 'dateModified': d,
-                  'author': {'@type': 'Person', 'name': a}, 'publisher': {'@id': SITE + '/#org'}, 'image': SITE + '/og.jpg',
+                  'author': {'@type': 'Person', 'name': a}, 'publisher': {'@id': SITE + '/#org'}, 'image': SITE + '/og-2.jpg',
                   'mainEntityOfPage': url})
         if not any(x.get('@type') == 'Organization' for x in g): g.append(org)
     if rel.startswith('docs/') and rel != 'docs/index.html':
